@@ -1,0 +1,19 @@
+body {
+    background-color: cornflowerblue;
+    text-align: center;
+    font-family: Roboto; 
+
+}
+
+h1 {
+    color: dar kblue;
+
+}
+
+button {
+    padding: 12px;
+    background-color: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
