@@ -1,6 +1,8 @@
 /* General Website Styles */
 
-* { box-sizing: border-box;}
+* { 
+    box-sizing: border-box;
+}
 
 body { 
     margin: 0;
