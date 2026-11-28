@@ -1,54 +1,276 @@
-let budgetChartInstance = null;
+const STORAGE_KEY = "tendStudentFinanceState_v1";
+let budgetChartInsance = null;
 
-function renderBudgetChart(labels, values) {
-    const canvas = document.getElementById("budgetPieChart");
-    if(!canvas) return;
+const defaultState = {
+    currency: "XCD",
+    monthlyBudget: 0,
+    categories: [],
+    goals: [],
+    transactions: [],
+};
 
-    // Destroys old chart before redrawing with new info
+function loadState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState));
+            return structuredClone(defaultState);
+        }
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+    }   catch (err) {
+        console.error("Failed to load saved state:", err);
+        return structureClone (defaultState);
+    }
+}
 
-    if(budgetChartInstance) {
-        budgetChartInstance.destroy();
+function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function formatMoney(amount, currency = "XCD") {
+    const localeMap = {
+        XCD: "en-XC",
+        USD: "en-US",
+        BBD: "en-BB",
+    };
+    return new Intl.NumberFormat(localeMap[currency] || "en-US", {
+        style: "currency",
+        currency: currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(Number(amount) || 0);
+}
+
+function getMonthProgress(now = new Date()) {
+    const year = now.getFullYear();
+    const monthIndex = now.getMonth();
+    const totalDays = new Date(year, monthIndex + 1, 0).getDate();
+    const currentDays = now.getDate();
+    const percentComplete = Math.round((currentDay / totalDays) * 100);
+
+    return {
+        currentDay,
+        totalDays,
+        percentComplete
+    };
+}
+
+function updateTopCards(state) {
+    const { currency, monthlyBudget, transactions, goals} = state;
+
+    //1. Savings total from user's "savings" entries
+    const totalSavings = transactions
+        .filter((t) ==> t.type === "savings")
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+    //2. Expenses total & remaining budget from user's monthly budget
+    const totalExpenses = transactions
+        .filter((t) => t.type === "expense")
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+    const remainingBudget = Number(monthlyBudget || 0) - totalExpenses;
+
+    //3. Goal completion percentage across user's goals
+    const totalGoalSaved = goals.reduce((sum, g) => sum + Number(g.saved || 0), 0);
+    const totalGoalTarget = goals.reduce((sum, g) => sum + Number(g.target || 0), 0);
+    const goalPercent =
+        totalGoalTarget > 0
+            ? Math.min(100, Math.round((totalGoalSaved / totalGoalTarget) * 100))
+            : 0;
+        const completedGoals = goals.filter((g) => Number(g.saved) >= Number(g.target)).length;
+
+    //4. Real calendar date progress
+    const monthInfo = getMonthProgress(new Date());
+
+    //Apply to DOM
+    const savingsEl = document.getElementById("card-savings-value");
+    const budgetEl = document.getElementById("card-budget-value");
+    const budgetSubEl = document.getElementById("card-budget-sub");
+    const infoEl = document.getElementById("card-info-value");
+    const infoSubEl = document.getElementById("card-info-sub");
+    const monthDayEl = document.getElementById("card-month-day");
+    const monthBarEl = document.getElementById("card-month-bar");
+    const monthSubEl = document.getElementById("card-month-sub");
+    const footerCurrencyEl = document.getElementById("footer-currency");
+
+    if (savingsEl) savingsEl.textContent = formatMoney(totalSavings, currency);
+    if (budgetEl) budgetEl.textContent = formatMoney(remainingBudget, currency);
+    if (budgetSubEl) {
+        budgetSubEl.textContent = 
+            monthlyBudget > 0
+            ? `${formatMoney(totalExpenses, currency)} spent of ${formatMoney(monthlyBudget, currency)}`
+            : "No budget set yet"
+    }
+    if (infoEl) infoEl.textContent = `${goalPercent}%`;
+    if (infoSubEl) {
+        infoSubEl.textContent =
+            goals.length > 0
+                ? `${completedGoals} of ${goals.length} goals reached`
+                : "0 active goals"
+    }
+    if (monthDayEl) {
+        monthDayEl.textContent = `Day ${monthInfo.currentDay} of ${monthInfo.totalDays}`;
+    }
+    if (monthBarEl) monthBarEl.style.width = `${monthInfo.percentComplete}%`;
+    if (monthSubEl) {
+        monthSubEl.textContent = `Calendar month ${monthInfo.percentComplete}% complete`;
+    }
+    if (footerCurrencyEl) footerCurrencyEl.textContent = `Currency: ${currency}`;
+}
+
+function renderRecentActivity(state) {
+    const listEl = document.getElementById("recent-activity-list");
+    if (!listEl) return;
+
+    const latest = [...state.transactions]
+        .sort((a,b) => new Date(b.date) - new Date(a.date))
+        .slice(0, 4)
+
+    if (latest.length === 0) {
+        listEl.innerHTML = `
+        <li class="activity-item">
+            <div>
+                <strong>No entries yet</strong>
+                <small>Add an expense or savings entry to see activity here</small>
+            </div>
+        </li>
+        `;
+        return;
+    }
+
+    listEl.innerHTML = latest
+        .map((item) => {
+            const isIncome = item.type === "savings";
+            const sign = isIncome ? "+" : "-";
+            const amountClass = isIncome ? "amount-income" : "amount-expense";
+            return `
+                <li class="activity-item">
+                    <div>
+                        <strong>${item.title}</strong>
+                        <small>${item.catgory} - $${item.date}</small>
+                    </div>
+                </li>
+            `;
+        })
+        .join("");
+}
+
+function renderBudgetChart(state) {
+    const canvas = document.getElementById("budgetPierChart");
+    if (!canvas || typeof Chart === "undefined") return;
+
+    // Automatically group totals by whatever categories the user has entered
+    const categoryTotals = {};
+    state.transactions.forEach((t) => {
+        const cat = (t.category || "Undergorized").trim();
+        categoryTotal[cat] = (categoryTotals[cat] || 0) + Number(t.amount || 0);
+    });
+
+    const userLabels = Object.keys(categoryTotals);
+    const userValues = Object.values(categoryTotals);
+    const hasData = userValues.some((v) => v > 0);
+
+    const palette = [
+        "#10b981",
+        "#3b82f6",
+        "#a855f7",
+        "#f97316",
+        "#ec4899",
+        "#14b8a6",
+        "#eab308",
+        "#6366f1",
+    ];
+
+    const chartLabels = hasData ? userLabels : ["No data entered yet"];
+    const chartValues = hasData ? userValues : [1];
+    const chartColors = hasData
+        ? userLabels.map((_, i) => palette[i % palette.length])
+        : ["#e2e8f0"];
+
+    if (budgetChartInstances) {
+        budgetChartInstances.destroy();
     }
 
     budgetChartInstance = new Chart(canvas, {
         type: "doughnut",
         data: {
-            labels: labels,
+            labels: chartLabels,
             datasets: [
                 {
-                    data: values,
-                    backgroundColor: ["#10b981", "#3b82f6", "#a855f7", "#f97316", "#ec4899"],
+                    data: chartValues,
+                    backgroundColor: chartColors,
                     borderWidth: 2,
-                    borderColor: "#ffffff",
+                    borderColor: "#ffffff"
                 }
             ]
         },
         options: {
             responsive: true,
-            maintainAspectRatio: false,
-            layout: {
-                padding: {
-                    right: 24
-                }
-            },
+            maintainAspectRatio: falce,
             plugins: {
                 legend: {
                     position: "right",
                     labels: {
                         boxWidth: 12,
-                        padding: 12,
-                        font: { family: "Inter", size: 13 }
-
+                        padding: 16,
+                        font: { family: "Inter", size: 13}
                     }
+                },
+                tooltip: {
+                    enabled: hasData
                 }
             }
         }
     });
 }
 
+//Functions our upcoming forms will call when the user submits info
+function setUserBudget(amount, currency) {
+    const state = loadState();
+    state.monthlyBudget = Number(amount) || 0;
+    if (currency) state.currency = currency;
+    saveState(state);
+    refreshDashboard(state);
+}
+
+function addEntry(entry) {
+    const state = loadState();
+    const categoryName = (entry.category || "General").trim();
+
+    if (!state.categories.includes(categoryName)) {
+        state.categories.push(categoryName);
+    }
+
+    state.transactions.push({
+        id: `t_${Date.now()}`,
+        title: entry.title, //expense or savings
+        category: categoryName,
+        amount: Number(entry.amount) || 0,
+        date: entry.date || new Date().toISOString().slice(0, 10)
+    });
+
+    saveState(state);
+    refreshDashboard(state);
+}
+
+function addGoal(goal) {
+    const state = loadState();
+    state.goals.push({
+        id: `g_${Date.now()}`,
+        title: goal.title,
+        saved: Number(goal.saved) || 0,
+        target: Number(goal.target) || 0
+    });
+    saveState(state);
+    refreshDashboard(state);
+}
+
+function refreshDashboard(state = loadState()) {
+    updateTopCards(state);
+    renderRecentActivity(state);
+    renderBudgetChart(state);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-    renderBudgetChart(
-        ["Food & Groceries", "Transport", "Books & Supplies", "Rent / Dorm", "Savings"],
-        [3600, 1800, 2200, 4000, 9000]
-    );
-});
+    refreshDashboard();
+})
