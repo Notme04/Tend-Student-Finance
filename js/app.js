@@ -40,3 +40,10 @@ function renderBudgetChart(labels, values) {
         }
     });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderBudgetChart(
+        ["Food & Groceries", "Transport", "Books & Supplies", "Rent / Dorm", "Savings"],
+        [3600, 1800, 2200, 4000, 9000]
+    );
+});
