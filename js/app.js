@@ -30,7 +30,7 @@ function renderBudgetChart(labels, values) {
                 legend: {
                     position: "right",
                     labels: {
-                        boxwidth: 12,
+                        boxWidth: 12,
                         padding: 16,
                         font: { family: "Inter", size: 13 }
 
