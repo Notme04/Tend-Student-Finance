@@ -29,25 +29,27 @@ body {
 .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
+    padding-left: 16px;
+    margin-top: 10px;
 
 }
 
 .logo-box {
-    width: 40px;
-    height: 40px;
+    width: 80px;
+    height: 80px;
     background-color: #0d9488;
     color: white;
-    font-weight: 700;
-    font-size: 20px;
+    font-weight: 1400;
+    font-size: 40px;
     border-radius: 10px;
     display: grid;
     place-items: center;
 
 }
 
-.brand h2 { font-size: 18px; }
-.brand span { font-size: 12px; color: #64748b;}
+.brand h2 { font-size: 32px; }
+.brand span { font-size: 16px; color: #64748b;}
 
 .nav-menu {
     display: flex;
