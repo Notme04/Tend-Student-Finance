@@ -29,14 +29,14 @@ function renderBudgetChart(labels, values) {
             layout: {
                 padding: {
                     right: 24
-            }
-        },
+                }
+            },
             plugins: {
                 legend: {
                     position: "right",
                     labels: {
                         boxWidth: 12,
-                        padding: 16,
+                        padding: 12,
                         font: { family: "Inter", size: 13 }
 
                     }
