@@ -1,19 +1,121 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>My First Website</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tend</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+    
+    <!--Navigation Bar-->
 
-    <h1>Welcome to Me!</h1>
+    <nav class="navbar">
 
-    <p>This is my first website.</p>
+        <div class="logo">
+            TEND
+        </div>
 
-    <button onclick="sayHello()">
-        Click Me!
-    </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="pages/budgeting.html">Budgeting</a>
+            <a href="pages/savings.html">Savings Goals</a>
+            <a href="pages/information.html">Learn</a>
+        </div>
 
-    <script src="script.js"></script>
+        <a class="login-button"
+           href="pages/login.html">
+            Login
+        </a>
+
+    </nav>
+
+<!--Main Welcome Section-->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="small-heading">
+                TENDING TO ALL YOUR FINANCIAL NEEDS
+        </p>
+
+        <h1>
+            Take control of your
+            <span>financial future.</span>
+        </h1>
+
+        <p class="hero-description">
+            A financial management platform
+            designed to help Caribbean students
+            save, budget and make smarter 
+            financial decisions.
+        </p>
+
+        <a href="pages/register.html"
+           class="main-button">
+            Let's Get Started
+        </a>
+
+    </div>
+
+</section>
+
+<!--Main Website Features-->
+
+<section class="features">
+
+    <h2>Everything you need to TEND to your money</h2>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <h3>Budget Tracker</h3>
+
+            <p>
+                Track your expenses and 
+                monthly spending.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Savings Goals</h3>
+
+            <p>
+                Create savings targets and 
+                track your progress
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Financial Knowledge</h3>
+
+            <p>
+                Learn about scholarships,
+                loans, taxes, credit and debit.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!--Footer-->
+
+<Footer>
+    <p>
+        2026 Tend.
+        TENDING to Caribbean students.
+    </p>
+</Footer>
+
+
 </body>
+
 </html>
