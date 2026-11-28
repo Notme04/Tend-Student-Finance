@@ -17,7 +17,7 @@ function renderBudgetChart(labels, values) {
             datasets: [
                 {
                     data: values,
-                    backgroundColor: ["#10b981, #3b82f6, #a855f7, #f97316, #ec4899"],
+                    backgroundColor: ["#10b981", "#3b82f6", "#a855f7", "#f97316", "#ec4899"],
                     borderWidth: 2,
                     borderColor: "#ffffff",
                 }
