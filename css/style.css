@@ -111,30 +111,30 @@ body {
 
 .stat-card {
     color: white;
-    padding: 28px 24px;
+    padding: 24px;
     border-radius: 16px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 10px
-    min-height: 300px;
+    justify-content: space-between;
+    align-items: stretch;
+    min-height: 360px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     
 }
 
 .card-top {
     display: flex;
-    justify-content: flex-start;
+    justify-content: flex-end;
     align-items: center;
     gap: 8px;
     width: 100%
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 500;
     opacity: 0.9;
     
 }
 
-.stat-card h2 { font-size: 26px; margin: 12px 0 4px; }
+.stat-card h2 { font-size: 28px; margin: 12px 0 4px; }
 .stat-card p {font-size: 13px; opacity: 0.85; }
 
 /* Card Gradients */
