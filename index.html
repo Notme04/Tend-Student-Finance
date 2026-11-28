@@ -2,120 +2,119 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Tend</title>
+    <title>TEND | Student Finacial Platform </title>
 
+    <!--Load clean modern font & icons-->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
 </head>
 
 <body>
-    
-    <!--Navigation Bar-->
+    <div class="app-container">
 
-    <nav class="navbar">
-
-        <div class="logo">
-            TEND
+    <!--LEFT SIDEBAR-->  
+    <aside class="sidebare">
+        <div class="brand">
+            <div class="logo-box">T</div>
+            <div>
+                <h2>TEND</h2>
+                <span>Student Finance</span>
+            </div>
         </div>
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="pages/budgeting.html">Budgeting</a>
-            <a href="pages/savings.html">Savings Goals</a>
-            <a href="pages/information.html">Learn</a>
-        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-caledar-days"></i> Monthly View</a> 
+            <a href="#" class="nav-item"><i class="fa-solid fa-money-bill-wave"></i> Expenses</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-piggy-bank"></i> Savings</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Debit & Credit</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-graduation-cap"></i> Scholarship & Loans</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i>  Settings</a>
+        </nav>
+    </aside>  
 
-        <a class="login-button"
-           href="pages/login.html">
-            Login
-        </a>
+    <!-- MAIN CONTENT AREA-->
+    <main class="main-content">
 
-    </nav>
+        <header class="hero-banner">
+            <h1>Financial Dashboard</h1>
+            <p>Comprehensive Financial Overview</p>
+        </header>
 
-<!--Main Welcome Section-->
+        <!--4 Card Summary Grid-->
+        <section class="stats-grid">
+            <div class="stat-card card-green">
+                <div class="card-top">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Savings</span>
+                </div>
+                <h2>$9,000.00</h2>
+                <p>This month</p>
+            </div>
 
-<section class="hero">
+            <div class="stat-card card-blue">
+                <div class="card-top">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Budgeting</span>
+                </div>
+                <h2>$4,000.69</h2>
+                <p>Total across 2 accounts</p>
+            </div>
 
-    <div class="hero-content">
+            <div class="stat-card card-purple">
+                <div class="card-top">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Information</span>
+                </div>
+                <h2>%0</h2>
+                <p>3 active goals</p>
+            </div>
 
-        <p class="small-heading">
-                TENDING TO ALL YOUR FINANCIAL NEEDS
-        </p>
+            <div class="stat-card card-orange">
+                <div class="card-top">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>Month</span>
+                </div>
+                <h2>Day 28 of 30</h2>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <p>Calendar month 93% complete</p>
+            </div>
+        </section>
 
-        <h1>
-            Take control of your
-            <span>financial future.</span>
-        </h1>
-
-        <p class="hero-description">
-            A financial management platform
-            designed to help Caribbean students
-            save, budget and make smarter 
-            financial decisions.
-        </p>
-
-        <a href="pages/register.html"
-           class="main-button">
-            Let's Get Started
-        </a>
-
-    </div>
-
-</section>
-
-<!--Main Website Features-->
-
-<section class="features">
-
-    <h2>Everything you need to TEND to your money</h2>
-
-    <div class="feature-container">
-
-        <div class="feature-card">
-            <h3>Budget Tracker</h3>
-
-            <p>
-                Track your expenses and 
-                monthly spending.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <h3>Savings Goals</h3>
-
-            <p>
-                Create savings targets and 
-                track your progress
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <h3>Financial Knowledge</h3>
-
-            <p>
-                Learn about scholarships,
-                loans, taxes, credit and debit.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!--Footer-->
-
-<Footer>
-    <p>
-        2026 Tend.
-        TENDING to Caribbean students.
-    </p>
-</Footer>
+        <!--Bottom Section-->
+        <section class="accounts-section">
+            <div class="section-header">
+                <div>
+                    <h3>Savings</h3>
+                    <small>Click balance to edit</small> 
+                </div>
+                <a href="#" class="view-all">View All </a>
+            </div>
+            
+            <div class="accounts-grid">
+                <div class="account-box">
+                    <h4>Current Account</h4>
+                    <span class="badge">checking</span>
+                </div>
+                <div class="account-box">
+                    <h4>Savings Account</h4>
+                    <span class="badge">savings</span>
+                </div>
+            </div>
+        </section>
 
 
+    </main>
+   </div>
+   <script src="js/app.js"></script>
 </body>
-
 </html>
