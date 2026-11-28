@@ -41,7 +41,7 @@ body {
     background-color: #0d9488;
     color: white;
     font-weight: 800;
-    font-size: 26px;
+    font-size: 30px;
     border-radius: 10px;
     display: grid;
     place-items: center;
@@ -137,7 +137,7 @@ body {
 }
 
 .stat-card h2 { font-size: 32px; margin: 12px 0 4px; }
-.stat-card p {font-size: 18px; opacity: 0.85; }
+.stat-card p {font-size: 16px; opacity: 0.85; }
 
 /* Card Gradients */
 .card-green {background: linear-gradient(135deg, #10b981, #059669); }
