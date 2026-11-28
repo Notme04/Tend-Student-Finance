@@ -26,6 +26,11 @@ function renderBudgetChart(labels, values) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+                padding: {
+                    right: 24
+            }
+        },
             plugins: {
                 legend: {
                     position: "right",
