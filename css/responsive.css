@@ -17,3 +17,5 @@
     grid-template-columns: 1fr;
   }
 }
+
+.bottom-grid { grid-template-columns: 1fr; }
