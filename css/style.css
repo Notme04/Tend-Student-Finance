@@ -130,14 +130,14 @@ body {
     align-items: center;
     gap: 8px;
     width: 100%
-    font-size: 18px;
+    font-size: 24px;
     font-weight: 500;
     opacity: 0.9;
     
 }
 
 .stat-card h2 { font-size: 32px; margin: 12px 0 4px; }
-.stat-card p {font-size: 13px; opacity: 0.85; }
+.stat-card p {font-size: 18px; opacity: 0.85; }
 
 /* Card Gradients */
 .card-green {background: linear-gradient(135deg, #10b981, #059669); }
