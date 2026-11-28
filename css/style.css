@@ -296,3 +296,8 @@ body {
     font-size: 13px;
     color: #64748b;
 }
+
+canvas,
+#budgetPieChart { 
+    background-color: transparent !important;
+}
