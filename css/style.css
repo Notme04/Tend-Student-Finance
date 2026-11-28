@@ -36,19 +36,19 @@ body {
 }
 
 .logo-box {
-    width: 80px;
-    height: 80px;
+    width: 60px;
+    height: 60px;
     background-color: #0d9488;
     color: white;
-    font-weight: 1400;
-    font-size: 40px;
+    font-weight: 1000;
+    font-size: 30px;
     border-radius: 10px;
     display: grid;
     place-items: center;
 
 }
 
-.brand h2 { font-size: 32px; }
+.brand h2 { font-size: 26px; }
 .brand span { font-size: 16px; color: #64748b;}
 
 .nav-menu {
