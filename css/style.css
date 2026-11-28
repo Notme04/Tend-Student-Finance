@@ -111,12 +111,13 @@ body {
 
 .stat-card {
     color: white;
-    padding: 28px24px;
+    padding: 28px 24px;
     border-radius: 16px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: 260px;
+    justify-content: center;
+    gap: 12px
+    min-height: 300px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     
 }
@@ -125,6 +126,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 14px;
     opacity: 0.9;
     
