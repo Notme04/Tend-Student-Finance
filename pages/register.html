@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Create Account | 💸TEND Student Finance</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+        <link rel="stylesheet" href="../css/style.css" />
+        <link rel="stylesheet" href="../css/responsive.css" />
+    </head>
+
+    <body class="auth-body">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Create Student Account</h2>
+                <p>Start tracking your budget, savings and expenses</p>
+            </div>
+            <p id="register-error" class="auth-error" style="display: none;"></p>
+
+            <form id="register-form" class="auth-form">
+                <label>Full Name
+                    <input type="text" id="reg-name" placeholder="e.g. Jane George" required/>
+                </label>
+
+                <label>Email
+                    <input type="email" id="reg-email" placeholder="you.email@example.com" required/>
+                </label>
+
+                <label>Preferred Currency
+                    <select id="reg-currency">
+                        <option value="XCD">XCD ($)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="BBD">BBD ($)</option>
+                    </select>
+                </label>
+
+                <label>Password
+                    <input type="password" id="reg-password" placeholder="Create a password" minlength="5" required />
+                </label>
+
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account? <a href="login.html">Sign In</a>
+            </p>
+        </div>
+
+        <script src="../js/app.js"></script>
+        <script src="../js/auth.js"></script>
+        <script>
+            document.getElementById("register-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const res = registerStudent({
+                    fullName: document.getElementById("reg-name").value,
+                    email: document.getElementById("reg-email").value,
+                    currency: document.getElementById("reg-currency").value,
+                    password: document.getElementById("reg-password").value,
+            });
+
+            if (!res.ok) {
+                const errEl = document.getElementById("register-error");
+                errEl.textContent = res.message;
+                errEl.style.display = "block";
+                return;
+            }
+
+            window.location.href = "../index.html";
+        });
+
+        </script>
+    </body>
+</html>
