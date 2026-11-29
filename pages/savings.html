@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> Saving Plan | 💸 TEND Student Finance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudfare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>TEND</h2>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="budgeting.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Monthly View</a>
+                <a href="budgeting.html#expenses" class="nav-item"><i class="fa-solid fa-receipt"></i> Budgeting</a>
+                <a href="savings.html" class="nav-item active"><i class="fa-solid fa-piggy-bank"></i> Savings</a>
+                <a href="information.html" class="nav-item"><i class="fa-solid fa-circle-info"></i> Information</a>
+                <a href="setting.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-badge">
+                    <strong id="header-user-name">Student Guest</strong>
+                </div>
+                <a href="login.html" id="auth-action-btn" class="nav-item">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content-->
+        <main class="main-content saving-plans-main">
+            <div class="saving-plans-shell">
+                <header class="saving-plans-topbar">
+                    <a href="../index.html" class="saving-back-btn" title="Back to Dashboard">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                    <h2> Saving Plans</h2>
+                    <button type="button" id="open-new-plan-btn" class="saving-more-btn" title="New Saving Plan">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </header>
+
+                <!-- Segmented Donut Ring -->
+                <section class="saving-ring-section">
+                    <div class="saving-ring-box">
+                        <canvas id="savings-ring-chart"></canvas>
+                        <div class="saving-ring-center">
+                            <span class="saving-ring-label">Total Savings</span>
+                            <strong id="ring-total-savings" class="saving-ring-amount">$0.00</strong>
+                            <span id="ring-delta-text" class="saving-ring-delta">0% saved</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- My Saving Plans-->
+                <section class="saving-plans-section">
+                    <div class="saving-plans-header">
+                        <h3>My Saving Plans</h3>
+                        <span class="saving-progress-tag">Progress</span>
+                    </div>
+
+                    <div id="saving-plans-list" class="saving-plans-list"></div>
+                </section>
+
+                <!-- Sticky Pill Cta-->
+                <div class="saving-cta-wrap">
+                    <button type="button" id="open-new-plan-btn" class="new-saving-plan-pill">
+                        <i class="fa-solid fa-circle-plus"></i> New Savings Plans
+                    </button>
+                </div>
+            </div>
+
+            <!-- New Saving Plan Modal-->
+            <div id="new-plan-modal" class="plan-modal-backdrop" style="display: none;">
+                <div class="plan-modal-card">
+                    <div class="plan-modal-head">
+                        <h3>New Saving Plan</h3>
+                        <button type="button" id="close-plan-modal-btn" class="plan-modal-close">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <form id="savings-goal-form" class="form-stack">
+                        <label>Plan Name
+                            <input type="text" id="goal-name" placeholder="e.g. Semester Trip, Education Fund" required />
+                        </label>
+
+                        <label>Category
+                            <select id="goal-category">
+                                <option value="Gift">Gift</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Education">Education</option>
+                                <option value="Tech">Tech</option>
+                                <option value="General">General</option>
+                            </select>
+                        </label>
+                        
+                        <Label>Target Amount 
+                            <input type="number" id="goal-target" min="1" step="0.01" placeholder="e.g. 5000.00" required />
+                        </Label>
+
+                        <label>Starting Saved Amount (optional)
+                            <input type="number" id="goal-initial" min="0" step="0.01" placeholder="0.00" />
+                        </label>
+
+                        <label>Due Date (optional) 
+                            <input type="date" id="goal-date" />
+                        </label>
+
+                        <button type="submit" class="new-saving-plan-pill" style="width: 100%; justify-content: center; margin-top: 8px;">
+                            Save Plan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/savings.js"></script>
+</body>
+</html>
+
