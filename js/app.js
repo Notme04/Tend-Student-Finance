@@ -398,3 +398,13 @@ function deleteSavingsGoal(goalId) {
     state.savingsGoals = (state.savingsGoals || []).filter((g) => g.id !== goalId);
     saveState(state);
 }
+
+function triggerDashboardRefresh() {
+  if (typeof refreshDashboard === "function") {
+    refreshDashboard();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", triggerDashboardRefresh);
+window.addEventListener("focus", triggerDashboardRefresh);
+window.addEventListener("pageshow", triggerDashboardRefresh);
