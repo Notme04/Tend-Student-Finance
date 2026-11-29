@@ -491,8 +491,8 @@ canvas,
 
 /* Savings Plans View */
 .saving-plans-main {
-    background: #0b0d10;
-    color: #f8fafc;
+    background: #ffffff;
+    color: #0f172a;
     min-height: 100vh;
 }
 
@@ -513,7 +513,7 @@ canvas,
 .saving-plans-topbar h2 {
     font-size: 18px;
     font-weight: 600;
-    color: #ffffff;
+    color: #0f172a;
 
 }
 
@@ -522,9 +522,9 @@ canvas,
     width: 38px;
     height: 38px;
     border-radius: 999px;
-    background: #181b20;
-    border: 1px solid #262b33;
-    color: #f8fafc;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -557,19 +557,19 @@ canvas,
 
 .saving-ring-label {
     font-size: 13px;
-    font-weight: #9ca3af;
+    font-weight: #64748b;
     margin-bottom: 4px;
 }
 
 .saving-ring-amount {
     font-size: 26px;
     font-weight: 700;
-    color: #ffffff;
+    color: #0f172a;
 }
 
 .saving-ring-delta {
     font-size: 12px;
-    color: #a3e635;
+    color: #4d7c0f;
     margin-top: 4px;
 
 }
@@ -584,12 +584,12 @@ canvas,
 .savings-plans-header h3 {
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
+    color: #0f172a;
 }
 
 .saving-progress-tag {
   font-size: 13px;
-  color: #9ca3af;
+  color: #64748b;
 }
 
 .saving-plans-list {
@@ -599,8 +599,8 @@ canvas,
 }
 
 .saving-plan-card {
-    background: #14171c;
-    border: 1px solid #23272f;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 18px;
     padding: 16px;
 }
@@ -622,8 +622,8 @@ canvas,
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #1f242d;
-  color: #e2e8f0;
+  background: #f1f5f9;
+  color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -633,12 +633,12 @@ canvas,
 .saving-plan-title {
   font-size: 15px;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .saving-plan-category {
   font-size: 12px;
-  color: #9ca3af;
+  color: #64748b;
   margin-top: 2px;
 }
 
@@ -649,19 +649,19 @@ canvas,
 .saving-plan-amount {
   font-size: 15px;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .saving-plan-due {
   font-size: 12px;
-  color: #9ca3af;
+  color: #64748b;
   margin-top: 2px;
 }
 
 .saving-plan-track {
     width: 100%;
     height: 7px;
-    background: #252a34;
+    background: #e2e8f0;
     border-radius: 999px;
     overflow: hidden;
     margin: 14px 0 10px;
@@ -683,7 +683,7 @@ canvas,
 
 .saving-plan-pct {
     font-size: 12px;
-    color: #9ca3af;
+    color: #64748b;
 }
 
 .savings-plan-actions {
@@ -696,9 +696,9 @@ canvas,
     width: 92px;
     padding: 6px 8px;
     border-radius: 8px;
-    border: 1px solid #2d333f;
-    background: #0d0f13;
-    color: #ffffff;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
     font-size: 12px;
 }
 
@@ -706,8 +706,8 @@ canvas,
     padding: 6px 10px;
     border-radius: 8px;
     border: none;
-    background: #222730;
-    color: #a3e635;
+    background: #ecfccb;
+    color: #3f6212;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -717,18 +717,18 @@ canvas,
 .saving-delete-btn {
     background: none;
     border: none;
-    color: #6b7280;
+    color: #84a3b8;
     cursor: pointer;
     padding: 4px 6px;
 }
 
 .saving-plan-empty{
-    background: #14171c;
-    border: 1px dashed #2a2f3a;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
     border-radius: 16px;
     padding: 24px;
     text-align: center;
-    color: #9ca3af;
+    color: #64748b;
     font-size: 14px;
 }
 
@@ -742,7 +742,7 @@ canvas,
 
 .new-saving-plan-pill {
     background: #a3e635;
-    color: #0b0d10;
+    color: #0f172a;
     border: none;
     border-radius: 999px;
     padding: 13px 24px;
@@ -752,13 +752,13 @@ canvas,
     align-items: center;
     gap: 8px;
     cursor: point;
-    box-shadow: 0 12px 28px rgba(163, 230, 53, 0.25);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
 }
 
 .plan-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(15, 23, 42, 0.45);
     align-items: center;
     justify-content: center;
     padding: 16px;
@@ -769,11 +769,12 @@ canvas,
 .plan-modal-card {
     width: 100%;
     max-width: 420px;
-    background: #14171c;
-    border: 1px solid #262b33;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 20px;
     padding: 22px;
-    color: #f8fafc;
+    color: #0f172a;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
 }
 
 .plan-modal-head {
@@ -786,7 +787,7 @@ canvas,
 .plan-modal-close {
     background: none;
     border: none;
-    color: #9ca3af;
+    color: #64748b;
     font-size: 18px;
     cursor: pointer;
 }
