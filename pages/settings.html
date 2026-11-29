@@ -23,7 +23,7 @@
                     <a href="savings.html" class="nav-item"><i class="fa-solid fa-piggy-bank"></i> Savings</a>
                     <a href="budgeting.html#cards" class="nav-item"><i class="fa-solid fa-credit-card"></i> Debit & Credit</a>
                     <a href="information.html" class="nav-item"><i class="fa-solid fa-graduation-cap"></i> Scholarship & Loans</a>
-                    <a href="settings.html" class="nav item active"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="settings.html" class="nav-item-active"><i class="fa-solid fa-gear"></i> Settings</a>
                 </nav>
                 
                 <div class="sidebar-footer">
@@ -61,7 +61,7 @@
                                 <select id="set-currency">
                                     <option value="XCD">XCD - EC Dollar ($)</option>
                                     <option value="USD">USD - US Dollar ($)</option>
-                                    <option value="BBD">XCD - Barbadian Dollar ($)</option>
+                                    <option value="BBD">BBD - Barbadian Dollar ($)</option>
                                 </select>
                             </label>
 
@@ -112,11 +112,11 @@
                 const user = getActiveUser();
 
                 document.getElementById("set-budget").value = state.monthlyBudget || "";
-                document.getElementById("set-currency").valye = state.currency || "XCD";
+                document.getElementById("set-currency").value = state.currency || "XCD";
 
                 if (user) {
                     document.getElementById("set-name").value = user.fullName || "";
-                    document.getElementById("set-email").valye = user.email || "";
+                    document.getElementById("set-email").value = user.email || "";
                     document.getElementById("set-school").value = user.school || "";
                 }
 
@@ -149,7 +149,7 @@
                         password: document.getElementById("set-password").value || (active ? active.password : "12345"),
                     };
 
-                    const idx = user.findIndex((u) => u.id === updatedProfile.id);
+                    const idx = users.findIndex((u) => u.id === updatedProfile.id);
                     if (idx >= 0) users[idx] = updatedProfile;
                     else users.push(updatedProfile);
 
