@@ -278,8 +278,8 @@ function refreshDashboard() {
         : `${currency} $${Number(val || 0).toFixed(2)}`;
 
     //1. Update Savings Card from state.savingsGoals
-    const totalSaved = goals.reduced((sum, g) => sum + Number(g.currentAmount || 0), 0);
-    const totalTarget = goals.reduced((sum, g) => sum + Number(g.targetAmount || 0), 0);
+    const totalSaved = goals.reduce((sum, g) => sum + Number(g.currentAmount || 0), 0);
+    const totalTarget = goals.reduce((sum, g) => sum + Number(g.targetAmount || 0), 0);
 
     const savingsValEl = document.getElementById("card-savings-value");
     const savingsSubEl = document.getElementById("card-savings-sub");
@@ -294,17 +294,19 @@ function refreshDashboard() {
             : "0 saving plans";
     }
 
-    //2. Update Date / Month Card 
+   // 2. Update Month Card dynamically
     const now = new Date();
-    const formattedDate = now.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric"
-    });
-    const monthValEl = document.getElementById("card-month-value");
-    const dateLabelEl = document.getElementById("current-date-label");
+    const dayOfMonth = now.getDate();
+    const totalDaysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    const monthPct = Math.min(100, Math.round((dayOfMonth / totalDaysInMonth) * 100));
 
-    if (monthValEl) monthValEl.textContent = formattedDate;
-    if (dateLabelEl) dateLabelEl.textContent = formattedDate;
+    const monthDayEl = document.getElementById("card-month-day");
+    const monthBarEl = document.getElementById("card-month-bar");
+    const monthSubEl = document.getElementById("card-month-sub");
+
+    if (monthDayEl) monthDayEl.textContent = `Day ${dayOfMonth} of ${totalDaysInMonth}`;
+    if (monthBarEl) monthBarEl.style.width = `${monthPct}%`;
+    if (monthSubEl) monthSubEl.textContent = `Calendar month ${monthPct}% complete`;
 
     //3. Render Saving plans in bottom dashboard
     const bottomGoalsEl = document.getElementById("dashboard-goals-list");
@@ -344,7 +346,7 @@ function initNavigationHelpers() {
 
         link.classList.remove("active");
 
-        const filMatches = hrefFile === currentFile;
+        const fileMatches = hrefFile === currentFile;
         const hashMatches = currentHash ? `#${hrefHash}` === currentHash : !hrefHash;
 
         if (fileMatches && hashMatches) {
@@ -356,7 +358,7 @@ function initNavigationHelpers() {
         const targetEl = document.querySelector(currentHash);
         if (targetEl) {
             setTimeout(() => {
-                targetEl.scrollIntoView({ behaviour: "smooth", block: "start" });
+                targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
             }, 120);
         }
     }
