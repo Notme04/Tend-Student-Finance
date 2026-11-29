@@ -304,3 +304,38 @@ function initNavigationHelpers() {
         }
     }
 }
+
+function addSavingsGoal({ name, category = "General", targetAmount, currentAmount = 0, dueDate = ""}) {
+    const state = loadState();
+    state.savingsGoals = state.savingGoals || [];
+    state.savingsGoals.push({
+        id: `goal_${Date.now()}`,
+        name: name.trim(),
+        category: category || "General",
+        targetAmount: Number(targetAmount) || 0,
+        currentAmount: Number(currentAmount) || 0,
+        dueDate: dueDate || ""
+    });
+    saveState(state);
+}
+
+function depositToSavingsGoal(goalId, amount) {
+    const deposit = Number(amount) || 0;
+    if (deposit <= 0) return;
+
+    const state = loadState();
+    state.savingsGoal = (state.savingsGoals || []) .map((g) => {
+        if (g.id !== goalId) return g;
+        return {
+            ...g,
+            currentAmount: Number(g.currentAmount || 0) + deposit
+        };
+    });
+    saveState(state);
+}
+
+function deleteSavingsGoal(goalId) {
+    const state = loadState();
+    state.savingsGoals = (state.savingsGoals || []).filter((g) => g.id !== goalId);
+    saveState(state);
+}
