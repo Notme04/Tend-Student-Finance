@@ -96,10 +96,78 @@
                 </section>
 
                 <footer class="app-footer">
-                    <p>&copy; 2026 TEND Student Finance. TENDING</p>
+                    <p>&copy; 2026 TEND Student Finance. Tending to Caribbean Students.</p>
+                    <div class="footer-links">
+                        <span id="footer-currency">Currency: XCD</span>
+                    </div>
                 </footer>
             </main>
         </div>
-    </body>
 
+        <script src="../js/app.js"></script>
+        <script src="../js/auth.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const state = loadState();
+                const user = getActiveUser();
+
+                document.getElementById("set-budget").value = state.monthlyBudget || "";
+                document.getElementById("set-currency").valye = state.currency || "XCD";
+
+                if (user) {
+                    document.getElementById("set-name").value = user.fullName || "";
+                    document.getElementById("set-email").valye = user.email || "";
+                    document.getElementById("set-school").value = user.school || "";
+                }
+
+                function showSavedBanner(text) {
+                    const banner = document.getElementById("settings-saved-msg");
+                    banner.textContent = text;
+                    banner.style.display = "block";
+                    setTimeout(() => (banner.style.display = "none"), 3000)
+                }
+
+                // Save budget & currency
+                document.getElementById("budget-settings-form").addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const amount = Number(document.getElementById("set-budget").value) || 0;
+                    const currency = document.getElementById("set-currency").value;
+                    setUserBudget(amount, currency);
+                    showSavedBanner("Budget & current saved! Dashboard updated.");
+                });
+
+                // Update student profile & login credetials
+                document.getElementById("profile-settings-form").addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const active = getActiveUser();
+                    const users = getUsers();
+                    const updatedProfile = {
+                        id: active ? active.id : `u_${Date.now()}`,
+                        fullName: document.getElementById("set-name").value.trim(),
+                        email: document.getElementById("set-email").value.trim().toLowerCase(),
+                        currency: document.getElementById("set-currency").value,
+                        password: document.getElementById("set-password").value || (active ? active.password : "12345"),
+                    };
+
+                    const idx = user.findIndex((u) => u.id === updatedProfile.id);
+                    if (idx >= 0) users[idx] = updatedProfile;
+                    else users.push(updatedProfile);
+
+                    saveUsers(users);
+                    setActiveUser(updatedProfile);
+
+                    document.getElementById("header-user-name").textContent = updatedProfile.fullName;
+                    showSavedBanner("Student profile & login info updated!");
+                });
+
+                // Reset all financial entries
+                document.getElementById("reset-data-btn").addEventListener("click", () => {
+                    if (confirm("Clear all transactions, goals, and budget settings?")) {
+                        localStorage.removeItem(STORAGE_KEY);
+                        window.location.reload();
+                    }
+                });
+            });
+        </script>
+    </body>
 </html>
