@@ -305,33 +305,33 @@ function initNavigationHelpers() {
     }
 }
 
-function addSavingsGoal({ name, category = "General", targetAmount, currentAmount = 0, dueDate = ""}) {
-    const state = loadState();
-    state.savingsGoals = Array.isArray(state.savingsGoals) ? state.savingsGoals : [];
-    state.savingsGoals.push({
-        id: `goal_${Date.now()}_${Match.random().toString(36).slice(2, 6)}`,
-        name: String(name || "").trim(),
-        category: String(category || "General").trim(),
-        targetAmount: Number(targetAmount) || 0,
-        currentAmount: Number(currentAmount) || 0,
-        dueDate: dueDate || ""
-    });
-    saveState(state);
+function addSavingsGoal({ name, category = "General", targetAmount, currentAmount = 0, dueDate = "" }) {
+  const state = loadState();
+  state.savingsGoals = Array.isArray(state.savingsGoals) ? state.savingsGoals : [];
+  state.savingsGoals.push({
+    id: `goal_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    name: String(name || "").trim(),
+    category: String(category || "General").trim(),
+    targetAmount: Number(targetAmount) || 0,
+    currentAmount: Number(currentAmount) || 0,
+    dueDate: dueDate || ""
+  });
+  saveState(state);
 }
 
 function depositToSavingsGoal(goalId, amount) {
-    const deposit = Number(amount) || 0;
-    if (deposit <= 0) return;
+  const deposit = Number(amount);
+  if (!Number.isFinite(deposit) || deposit <= 0) return;
 
-    const state = loadState();
-    state.savingsGoal = (state.savingsGoals || []) .map((g) => {
-        if (g.id !== goalId) return g;
-        return {
-            ...g,
-            currentAmount: Number(g.currentAmount || 0) + deposit
-        };
-    });
-    saveState(state);
+  const state = loadState();
+  state.savingsGoals = (state.savingsGoals || []).map((goal) => {
+    if (goal.id !== goalId) return goal;
+    return {
+      ...goal,
+      currentAmount: Number(goal.currentAmount || 0) + deposit
+    };
+  });
+  saveState(state);
 }
 
 function deleteSavingsGoal(goalId) {
