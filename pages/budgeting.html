@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spending |💸TEND Student Finance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-box">💸</div>
+                <div>
+                    <h2>TEND</h2>
+                    <span>Student Finance</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="budgeting.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Monthly View</a>
+                <a href="budgeting.html#expenses" class="nav-item"><i class="fa-solid fa-receipt"></i> Budgeting</a>
+                <a href="savings.html" class="nav-item active"><i class="fa-solid fa-piggy-bank"></i> Savings</a>
+                <a href="information.html" class="nav-item"><i class="fa-solid fa-graduation-cap"></i> Information</a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-badge">
+                    <strong id="header-user-name">Student Guest</strong>
+                </div>
+                <a href="login.html" id="auth-action-btn" class="nav-item">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content ref-budget-main">
+            <div class="ref-budget-shell">
+                <header class="ref-month-bar">
+                    <button type="button" id="prev-month-btn" class="ref-circle-btn" aria-label="Previous month">
+                        <i class="fa solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="ref-month-heading">
+                        <h1 id="ref-month-title">November 2026</h1>
+                        <span id="ref-month-tag" class="ref-month-tag">This Month</span>
+                    </div>
+
+                    <button type="button" id="next-month-btn" class="ref-circle-btn" aria-label="Next month">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </header>
+
+                <section class="ref-card">
+                    <div class="ref-card-head">
+                        <div>
+                            <h2 class="ref-card-title">Monthly Budget</h2>
+                            <p id="ref-remaining-label" class="ref-remaining-text">$0.00 remaining</p>
+                        </div>
+                        <button type="button" id="edit-budget-btn" class="ref-subtle-btn">Edit Budget</button>
+                    </div>
+
+                    <form id="budget-cap-form" class="ref-inline-form" style="display: none;">
+                        <input type="number" id="budget-cap-input" min="0" step="0.01" placeholder="Enter monthly budget" required />
+                        <button type="submit" class="ref-dark-btn">Save</button>
+                    </form>
+
+                    <div class="ref-bar-track">
+                        <div id="ref-bar-fill" class="ref-bar-fill" style="width: 0%;"></div>
+                    </div>
+
+                    <div class="ref-bar-footer">
+                        <span class="ref-spent-pill">
+                            <i class="fa-solid fa-receipt"></i>
+                            <strong id="ref-spent-value">$0.00</strong>
+                        </span>
+
+                        <span class="ref-budget-pill">
+                            <i class="fa-solid fa-circle-arrow-down"></i>
+                            <strong id="ref-budget-value">$0.00</strong>
+                        </span>
+                    </div>
+                </section>
+
+                <section class="ref-card">
+                    <h2 class="ref-card-title" style="margin-bottom: 16px;">Spending by Category</h2>
+
+                    <div class="ref-category-grid">
+                        <div class="ref-donut-box">
+                            <canvas id="ref-category-chart"></canvas>
+                        </div>
+                        <div id="ref-category-rows" class="ref-category-rows"></div>
+                    </div>
+                </section>
+
+                <section id="expenses" class="ref-card">
+                    <div class="ref-breakdown-top">
+                        <div>
+                            <h2 class="ref-card-title">Spending Breakdown</h2>
+                            <button type="button" id="toggle-edit-expenses-btn" class="ref-edit-link">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                                <span id="edit-expenses-text">Edit or delete expenses</span>
+                            </button>
+                        </div>
+
+                        <button type="button" id="open-add-expense-btn" class="ref-dark-btn">
+                            <i class="fa-solid fa-plus"></i>Add Expense
+                        </button>
+                    </div>
+
+                    <div id="ref-breakdown-list" class="ref-breakdown-list"></div>
+                </section>
+            </div>
+
+            <div id="add-expense-modal" class="ref-modal-backdrop" style="display: none;">
+                <div class="ref-modal-box">
+                    <div class="ref-modal-header">
+                        <h3>Add Expense</h3>
+                        <button type="button" id="close-expense-modal-btn" class="ref-icon-close" aria-label="Close">
+                            <i class="fa-solid fa-mark"></i>
+                        </button>
+                    </div>
+           
+                    <form id="add-expense-form" class="form-stack">
+                        <label>Title
+                            <input type="text" id="expense-title-input" placeholder="e.g. Rent, Groceries, Gas" required />
+                        </label>
+
+                        <label>Category
+                            <select id="expense-category-input">
+                                <option value="Housing">Housing</option>
+                                <option value="Food">Food</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Entertainment">Entertainment</option>
+                            </select>
+                        </label>
+
+                        <label>Amount
+                            <input type="number" id="expense-amount-input" min="0.01" step="0.01" placeholder="0.00" required />
+                        </label>
+                    
+                        <label>Date
+                            <input type="date" id="expense-date-input" required />
+                        </label>
+
+                        <div class="ref-modal-footer">
+                            <button type="button" id="cancel-expense-modal-btn" class="ref-subtle-btn">Cancel</button>
+                            <button type="submit" class="ref-dark-btn">Save Expenses</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/budget.js"></script>
+
+</body>
+</html>
