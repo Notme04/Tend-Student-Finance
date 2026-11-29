@@ -61,7 +61,7 @@ function renderSavingsRingChart(goals, currency) {
     }
 
     savingsRingChart = new Chart(canvas, {
-        type: "doughtnut",
+        type: "doughnut",
         data: {
             labels,
             datasets: [
@@ -100,10 +100,10 @@ function renderSavingsPage() {
     const currency = state.currency || "XCD";
     const goals = state.savingsGoals || [];
 
-    const totalSaved = goals.reduc((sum, g) => sum + Number(g.currentAmount || 0), 0);
+    const totalSaved = goals.reduce((sum, g) => sum + Number(g.currentAmount || 0), 0);
 
-    const centerTotalEl = document.getElementsById("ring-total-savings");
-    const centerDeltaEl = document.getElementsById("ring-delta-text");
+    const centerTotalEl = document.getElementById("ring-total-savings");
+    const centerDeltaEl = document.getElementById("ring-delta-text");
     const listEl = document.getElementById("saving-plans-list");
 
     if (centerTotalEl) {
@@ -150,7 +150,7 @@ function renderSavingsPage() {
                             </div>
                         </div>
 
-                        <div> class="saving-plan-right">
+                        <div class="saving-plan-right">
                             <div class="saving-plan-amount">${formatSavingsMoney(goal.targetAmount, currency)}</div>
                             <div class="saving-plan-due">${formatShortDueDate(goal.dueDate)}</div>
                         </div>
@@ -196,7 +196,7 @@ function renderSavingsPage() {
 }
 
 function toggleNewPlanModal(show) {
-    const modal = document.getElementById("new-plan-model");
+    const modal = document.getElementById("new-plan-modal");
     if (!modal) return;
     modal.style.display = show ? "flex" : "none";
     if (show) {
@@ -221,7 +221,7 @@ function onDeleteSavingsGoal(goalId) {
     renderSavingsPage();
 }
 
-documet.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
     renderSavingsPage();
 
     const openBtn = document.getElementById("open-new-plan-btn");
