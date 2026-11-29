@@ -129,7 +129,7 @@ body {
     justify-content: flex-end;
     align-items: center;
     gap: 8px;
-    width: 100%
+    width: 100%;
     font-size: 24px;
     font-weight: 500;
     color: #ffffff;
@@ -188,7 +188,7 @@ body {
 }
 
 .section-header small {color: #64748b;}
-.view-all {color: #2563eb; text-decoration: none; font-size: 14px; font-weight: 500;} {
+.view-all {color: #2563eb; text-decoration: none; font-size: 14px; font-weight: 500;} 
 
 .accounts-grid {
     display: grid;
@@ -280,7 +280,7 @@ body {
 }
 
 .amount-income {
-    colour: #10b981;
+    color: #10b981;
     font-weight: 600;
     font-size: 14px;
 
