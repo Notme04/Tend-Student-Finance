@@ -60,7 +60,7 @@ function updateTopCards(state) {
 
     //1. Savings total from user's "savings" entries
     const totalSavings = transactions
-        .filter((t) ==> t.type === "savings")
+        .filter((t) => t.type === "savings")
         .reduce((sum, t) => sum + Number(t.amount || 0), 0);
 
     //2. Expenses total & remaining budget from user's monthly budget
