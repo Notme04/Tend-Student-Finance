@@ -18,11 +18,14 @@ body {
 
 .sidebar {
     width: 250px;
+    flex-shrink: 0;
     background-color: #ffffff;
     border-right: 1px solid #e2e8f0;
     padding: flex;
     flex-direction: column;
     gap: 32px;
+    position: relative;
+    z-index: 20;
 
 }
 
@@ -70,6 +73,12 @@ body {
     gap: 12px;
     transition: 0.2s;
 
+}
+
+.nav-item i {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
 }
 
 .nav-item:hover, .nav-item.active {
@@ -685,7 +694,7 @@ canvas,
 
 .saving-plan-fill {
     height: 100%;
-    border-radius: 999px  
+    border-radius: 999px; 
     transition: width 0.25s ease;
 }
 
