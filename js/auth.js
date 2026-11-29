@@ -31,7 +31,7 @@ function logoutUser() {
     window.location.href = inPagesFolder ? "login.html" : "pages/login.html";
 }
 
-function registerStudent({ fullName, email, school, currency, password }) {
+function registerStudent({ fullName, email, currency, password }) {
     const users = getUsers();
     const normalizedEmail = email.trim().toLowerCase();
 
