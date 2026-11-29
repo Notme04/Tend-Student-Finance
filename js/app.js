@@ -307,11 +307,11 @@ function initNavigationHelpers() {
 
 function addSavingsGoal({ name, category = "General", targetAmount, currentAmount = 0, dueDate = ""}) {
     const state = loadState();
-    state.savingsGoals = state.savingGoals || [];
+    state.savingsGoals = Array.isArray(state.savingsGoals) ? state.savingsGoals : [];
     state.savingsGoals.push({
-        id: `goal_${Date.now()}`,
-        name: name.trim(),
-        category: category || "General",
+        id: `goal_${Date.now()}_${Match.random().toString(36).slice(2, 6)}`,
+        name: String(name || "").trim(),
+        category: String(category || "General").trim(),
         targetAmount: Number(targetAmount) || 0,
         currentAmount: Number(currentAmount) || 0,
         dueDate: dueDate || ""
