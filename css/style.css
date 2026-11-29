@@ -473,3 +473,18 @@ canvas,
     display: none;
     margin-bottom: 14px;
 }
+
+.sidebar-footer{
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.user-badge{
+    padding: 0 14px;
+    font-size: 13px;
+    color: #475569;
+}
