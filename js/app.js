@@ -265,16 +265,73 @@ function addGoal(goal) {
     refreshDashboard(state);
 }
 
-function refreshDashboard(state = loadState()) {
-    updateTopCards(state);
-    renderRecentActivity(state);
-    renderBudgetChart(state);
+function refreshDashboard() {
+    if (typeof loadState !== "function") return;
+
+    const state = loadState();
+    const currency = state.currency || "XCD";
+    const goals = Array.isArray(state.savingsGoals) ? state.savingsGoals : [];
+
+    const fmt = (val) =>
+        typeof formatMoney === "function"
+        ? formatMoney(val, currency)
+        : `${currency} $${Number(val || 0).toFixed(2)}`;
+
+    //1. Update Savings Card from state.savingsGoals
+    const totalSaved = goals.reduced((sum, g) => sum + Number(g.currentAmount || 0), 0);
+    const totalTarget = goals.reduced((sum, g) => sum + Number(g.targetAmount || 0), 0);
+
+    const savingsValEl = document.getElementById("card-savings-value");
+    const savingsSubEl = document.getElementById("card-savings-sub");
+
+    if (savingsValEl) {
+        savingsValEl.textContent = fmt(totalSaved);
+    }
+    if (savingsSubEl) {
+        savingsSubEl.textContent =
+            goals.length > 0
+            ? `${goals.length} plan${goals.length === 1 ? "" : "s"} of ${fmt(totalTarget)}`
+            : "0 saving plans";
+    }
+
+    //2. Update Date / Month Card 
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric"
+    });
+    const monthValEl = document.getElementById("card-month-value");
+    const dateLabelEl = document.getElementById("current-date-label");
+
+    if (monthValEl) monthValEl.textContent = formattedDate;
+    if (dateLabelEl) dateLabelEl.textContent = formattedDate;
+
+    //3. Render Saving plans in bottom dashboard
+    const bottomGoalsEl = document.getElementById("dashboard-goals-list");
+    if (bottomGoalsEl) {
+        if (goals.length === 0) {
+            bottomGoalsEl.innerHTML = `<p style="color: #64748b; font-size: 14px;">No savings plan yet. Add one in the Savings tab.</p>`;
+        } else {
+            bottomGoalsEl.innerHTML = goals
+            .map((goal) => {
+                const current = Number(goal.currentAmount || 0);
+                const target = Math.max(Number(goal.targetAmount || 0), 0.01);
+                const pct = Math.min(100, Math.round((current / target) * 100));
+                return `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #e2e8f0;">
+                        <div>
+                            <strong style="display:block; color:#0f172a;">${goal.name}</strong>
+                            <small style="color:#64748b;">${fmt(current)} / ${fmt(goal.targetAmount)}</small>
+                        </div>
+                        <span style="font-weight:600; color:#4d7c0f;">${pct}%</span>
+                    </div>
+                `;   
+            }) 
+            .join("");  
+        }
+    }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    initiNavigationHelpers();
-    refreshDashboard();
-})
 
 function initNavigationHelpers() {
     const currentFile = window.location.pathname.split("/").pop() || "index.html";
