@@ -272,5 +272,35 @@ function refreshDashboard(state = loadState()) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    initiNavigationHelpers();
     refreshDashboard();
 })
+
+function initNavigationHelpers() {
+    const currentFile = window.location.pathname.split("/").pop() || "index.html";
+    const currentHash = window.location.hash;
+
+    document.querySelectorAll(".sidebar .nav-item").forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        const [hrefPath, hrefHash] = href.split("#");
+        const hrefFile = (hrefPath || "").split("/").pop();
+
+        link.classList.remove("active");
+
+        const filMatches = hrefFile === currentFile;
+        const hashMatches = currentHash ? `#${hrefHash}` === currentHash : !hrefHash;
+
+        if (fileMatches && hashMatches) {
+            link.classList.add("active");
+        }
+    });
+
+    if (currentHash) {
+        const targetEl = document.querySelector(currentHash);
+        if (targetEl) {
+            setTimeout(() => {
+                targetEl.scrollIntoView({ behaviour: "smooth", block: "start" });
+            }, 120);
+        }
+    }
+}
