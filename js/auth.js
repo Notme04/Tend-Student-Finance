@@ -43,7 +43,6 @@ function registerStudent({ fullName, email, school, currency, password }) {
         id: `u_${Date.now()}`,
         fullName: fullName.trim(),
         email: normalizedEmail,
-        school: school.trim() || "Caribbean Student",
         currency: currency || "XCD",
         password
     };
