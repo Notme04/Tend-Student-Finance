@@ -1,57 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title> Saving Plan | 💸 TEND Student Finance</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudfare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/responsive.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saving Plans | TEND Student Finance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
 </head>
 <body>
-    <div class="app-container">
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>TEND</h2>
-            </div>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>TEND</h2>
+      </div>
 
-            <nav class="nav-menu">
-                <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
-                <a href="pages/budgeting.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Monthly View</a>
-                <a href="pages/budgeting.html#expenses" class="nav-item"><i class="fa-solid fa-receipt"></i> Budgeting</a>
-                <a href="pages/savings.html" class="nav-item active"><i class="fa-solid fa-piggy-bank"></i> Savings</a>
-                <a href="pages/information.html" class="nav-item"><i class="fa-solid fa-circle-info"></i> Information</a>
-                <a href="pages/setting.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
-            </nav>
+      <nav class="nav-menu">
+        <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="budgeting.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Monthly View</a>
+        <a href="budgeting.html#expenses" class="nav-item"><i class="fa-solid fa-receipt"></i> Expenses</a>
+        <a href="savings.html" class="nav-item active"><i class="fa-solid fa-piggy-bank"></i> Savings</a>
+        <a href="information.html" class="nav-item"><i class="fa-solid fa-graduation-cap"></i> Scholarship & Loans</a>
+        <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+      </nav>
 
-            <div class="sidebar-footer">
-                <div class="user-badge">
-                    <strong id="header-user-name">Student Guest</strong>
-                </div>
-                <a href="login.html" id="auth-action-btn" class="nav-item">
-                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
-                </a>
-            </div>
-        </aside>
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <strong id="header-user-name">Student Guest</strong>
+        </div>
+        <a href="login.html" id="auth-action-btn" class="nav-item">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </a>
+      </div>
+    </aside>
 
-        <!-- Main Content-->
-        <main class="main-content saving-plans-main">
-            <div class="saving-plans-shell">
-                <header class="saving-plans-topbar">
-                    <a href="../index.html" class="saving-icom-btn" aria-label="Back to Bashboard" title="Back to Dashboard">
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                    <div>
-                        <h1> Saving Plans</h1>
-                        <p> Track student savings goals, targets, and due dates</p>
-                    </div>
-                    <button type="button" id="open-new-plan-btn" class="saving-icon-btn" aria-label="New Saving Plan" title="New Saving Plan">
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
-                </header>
+    <main class="main-content saving-web-main">
+      <div class="saving-web-container">
+        <header class="saving-web-topbar">
+          <div>
+            <h1>Saving Plans</h1>
+            <p>Track student savings goals, targets, and due dates</p>
+          </div>
+        </header>
 
-                <div class="saving-web-grid">
+        <div class="saving-web-grid">
           <section class="dashboard-card saving-overview-card">
             <div class="saving-ring-box">
               <canvas id="savings-ring-chart"></canvas>
@@ -122,7 +114,7 @@
 
             <div class="plan-modal-actions">
               <button type="button" id="cancel-plan-modal-btn" class="plan-cancel-btn">Cancel</button>
-              <button type="submit" class="new-saving-plan-pill">Save Plan</button>
+              <button type="submit" id="save-plan-submit-btn" class="new-saving-plan-pill">Save Plan</button>
             </div>
           </form>
         </div>
@@ -135,3 +127,4 @@
   <script src="../js/auth.js"></script>
   <script src="../js/savings.js"></script>
 </body>
+</html>
