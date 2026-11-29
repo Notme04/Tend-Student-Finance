@@ -13,7 +13,6 @@ body {
 }
 
 /* Navigation Bar */
-
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -80,7 +79,7 @@ body {
 }
 
 .hero-description {
-    fontsize: 17px;
+    font-size: 17px;
     line-height: 1.8;
     color: #e0e9ec;
     max-width: 550px;
