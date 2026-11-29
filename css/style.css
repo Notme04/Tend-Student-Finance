@@ -401,3 +401,75 @@ canvas,
     font-weight: 600;
     text-decoration: none;
 }
+
+/* clickable top cards*/
+.stat-card {
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+
+}
+
+/* Sub-page Forms & settings Cards */
+.page-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+
+}
+
+.form-stack label {
+    display: flex;
+    flex-direction:column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.form-stack input,
+.form-stack select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.btn-danger {
+    padding: 11px 14px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+
+}
+
+.save-banner{
+    background: #dcfce7;
+    color: #166534;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+    margin-bottom: 14px;
+}
