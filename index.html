@@ -32,13 +32,13 @@
         </div>
 
         <nav class="nav-menu">
-            <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
-            <a href="#" class="nav-item"><i class="fa-solid fa-caledar-days"></i> Monthly View</a> 
-            <a href="#" class="nav-item"><i class="fa-solid fa-money-bill-wave"></i> Expenses</a>
-            <a href="#" class="nav-item"><i class="fa-solid fa-piggy-bank"></i> Savings</a>
-            <a href="#" class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Debit & Credit</a>
-            <a href="#" class="nav-item"><i class="fa-solid fa-graduation-cap"></i> Scholarship & Loans</a>
-            <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i>  Settings</a>
+            <a href="index.html" class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="pages/budgeting.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Monthly View</a> 
+            <a href="pages/budgeting.html#expenses" class="nav-item"><i class="fa-solid fa-receipt"></i> Expenses</a>
+            <a href="pages/savings.html" class="nav-item"><i class="fa-solid fa-piggy-bank"></i> Savings</a>
+            <a href="pages/budgeting.html#cards" class="nav-item"><i class="fa-solid fa-credit-card"></i> Debit & Credit</a>
+            <a href="pages/information.html" class="nav-item"><i class="fa-solid fa-graduation-cap"></i> Scholarship & Loans</a>
+            <a href="pages/settings.html" class="nav-item"><i class="fa-solid fa-gear"></i>  Settings</a>
         </nav>
     </aside>  
 
@@ -53,7 +53,7 @@
         <!--4 Card Summary Grid-->
         <section class="stats-grid">
 
-            <div class="stat-card card-green">
+            <div class="stat-card card-green" onclick="window.location.href='pages/savings.html'">
                 <div class="card-top">
                     <span class="card-label"><i class="fa-solid fa-piggy-bank"></i>   Savings</span>
                 </div>
@@ -61,23 +61,23 @@
                 <p id="card-savings-sub">This month</p>
             </div>
 
-            <div class="stat-card card-blue">
+            <div class="stat-card card-blue" onclick="window.location.href='pages/budgeting.html'">
                 <div class="card-top">
                     <span class="card-label"><i class="fa-solid fa-wallet"></i>   Budgeting</span>
                 </div>
                 <h2 id="card-budget-value">$0.00</h2>
-                <p id="card-budget-sub">Remaining of $0.00 budget</p>
+                <p id="card-budget-sub">No budget set yet</p>
             </div>
 
-            <div class="stat-card card-purple">
+            <div class="stat-card card-purple" onclick="window.location.href='pages/information.html'">
                 <div class="card-top">
                     <span class="card-label"><i class="fa-solid fa-circle-info"></i>   Information</span>
                 </div>
                 <h2 id="card-info-value">%0</h2>
-                <p id="card-info-sub">0 of 0 goals reached</p>
+                <p id="card-info-sub">0 active goals</p>
             </div>
 
-            <div class="stat-card card-orange">
+            <div class="stat-card card-orange" onclick="window.location.href='pages/budgeting.html'">
                 <div class="card-top">
                     <span class="card-label"><i class="fa-regular fa-calendar"></i>   Month</span>
                 </div>
