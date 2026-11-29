@@ -294,7 +294,29 @@ function refreshDashboard() {
             : "0 saving plans";
     }
 
-   // 2. Update Month Card dynamically
+    //2. Update Budgeting card 
+    const monthlyBudget = Number(state.monthlyBudget || 0);
+    const transactions = Array.isArray(state.transactions) ? state.transactions : [];
+    const totalExpenses = transactions
+        .filter((t) => t.type === "expenses")
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+    const totalIncome = transactions
+        .filter((t) => t.type === "income")
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+    const remainingBudget = monthlyBudget + totalIncome - totalExpenses;
+
+    const budgetValEl = document.getElementById("card-budget-value");
+    const budgetSubEl = document.getElementById("card-budget-sub");
+
+    if (budgetValEl) {
+        budgetValEl.textContent = fmt(remainingBudget);
+    }
+    if (budgetSubEl) {
+        budgetSubEl.textContent = `Remaining of ${fmt(monthlyBudget)} budget`;
+    }
+
+   // 3. Update Month Card dynamically
     const now = new Date();
     const dayOfMonth = now.getDate();
     const totalDaysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
@@ -308,7 +330,7 @@ function refreshDashboard() {
     if (monthBarEl) monthBarEl.style.width = `${monthPct}%`;
     if (monthSubEl) monthSubEl.textContent = `Calendar month ${monthPct}% complete`;
 
-    //3. Render Saving plans in bottom dashboard
+    //4. Render Saving plans in bottom dashboard
     const bottomGoalsEl = document.getElementById("dashboard-goals-list");
     if (bottomGoalsEl) {
         if (goals.length === 0) {
@@ -408,3 +430,33 @@ function triggerDashboardRefresh() {
 document.addEventListener("DOMContentLoaded", triggerDashboardRefresh);
 window.addEventListener("focus", triggerDashboardRefresh);
 window.addEventListener("pageshow", triggerDashboardRefresh);
+
+
+function setMonthlyBudget(amount) {
+    const state = loadState();
+    state.monthlyBudget = Math.max(0, Number(amount) || 0);
+    saveState(state);
+}
+
+function addTransaction({ title, amount, type = "expense", category = "General", date = ""}) {
+    const cleanAmount = Number(amount);
+    if (!Number.isFinite(cleanAmount) || cleanAmount <= 0) return; 
+
+    const state = loadState();
+    state.transactions = Array.isArray(state.transactions) ? state.transactions : [];
+    state.transactions.unshift({
+        id: `tx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title: String(title || "Untitled").trim(),
+        amount: cleanAmount,
+        type: type === "income" ? "income" : "expense",
+        category: String(category || "General").trim(),
+        date: date || new Date().toISOString().split("T")[0]
+    });
+    saveState(state);
+}
+
+function deleteTransaction(txId) {
+    const state = loadState();
+    state.transactions = (state.transactions || []).filter((tx) => tx.id !== txId);
+    saveState(state);
+}
