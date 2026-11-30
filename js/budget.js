@@ -51,8 +51,17 @@ function findCategoryConfig(name) {
 }
 
 function getSelectedBudget(state, monthKey) {
-    if (state.monthlyBudgets && typeof state.monthlyBudgets[monthKey] === "number") {
-        return Number(state.monthlyBudgets[monthKey] || 0);
+    const currentKey = getInitialMonthKey();
+    const mapVal = 
+        state.monthlyBudgets && typeof state.monthlyBudgets[monthKey] === "number"
+            ? Number(state.monthlyBudgets[monthKey] || 0)
+            : null;
+
+    if (monthKey === currentKey && typeof state.monthlyBudget === "number") {
+        return Number(state.monthlyBudget || 0);
+    }
+    if (mapVal !== null) {
+        return mapVal;
     }
     return Number(state.monthlyBudget || 0);
 }
@@ -62,9 +71,7 @@ function setSelectedBudget(monthKey, value) {
     const state = loadState();
     state.monthlyBudgets = state.monthlyBudgets || {};
     state.monthlyBudgets[monthKey] = clean;
-    if (monthKey === getInitialMonthKey()) {
-        state.monthlyBudget = clean;
-    }
+    state.monthlyBudget = clean;
     saveState(state);
 }
 
