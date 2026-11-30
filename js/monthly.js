@@ -1,7 +1,7 @@
 let calMonthKey = getCalCurrentMonthKey();
 
 function getCalCurrentMonthKey() {
-    const now = newDate();
+    const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 }
 
@@ -76,7 +76,7 @@ function renderMonthlyCalendar() {
         const daySpent = Number(spentByDay[day] || 0);
         const daySaved = Number(savedByDay[day] || 0);
 
-        let toneClass = "cal-tone-neatral";
+        let toneClass = "cal-tone-neutral";
         if (daySaved > daySpent) {
             toneClass = "cal-tone-saved";
         } else if (daySpent > daySaved) {
@@ -100,7 +100,7 @@ function renderMonthlyCalendar() {
     
     document.getElementById("cal-prev-btn")?.addEventListener("click", () => {
         calMonthKey = shiftCalMonth(calMonthKey, -1);
-        renderMonthlyCalendar;
+        renderMonthlyCalendar();
     });
 
     document.getElementById("cal-next-btn")?.addEventListener("click", () => {
