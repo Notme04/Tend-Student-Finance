@@ -121,15 +121,18 @@ function drawCategoryDonut(totals, currency) {
         {
           data: values,
           backgroundColor: colors,
-          borderWidth: 0,
-          hoverOffset: 2
+          borderColor: "#ffffff",
+          borderWidth: populated.length > 1 ? 6 : 0,
+          borderRadius: 20,
+          spacing: populated.length > 1 ? 6 : 0,
+          hoverOffset: 4
         }
       ]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: "74%",
+      cutout: "78%",
       plugins: {
         legend: { display: false },
         tooltip: {
