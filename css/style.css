@@ -841,14 +841,16 @@ canvas,
 .ref-budget-main {
     flex: 1;
     min-width: 0;
+    padding: 28px 36px;
 }
 
 .ref-budget-shell {
-    max-width: 1160px;
+    width: 100%;
+    max-width: 1380px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
 }
 
 .ref-month-bar {
@@ -864,7 +866,7 @@ canvas,
 
 .ref-month-heading h1 {
     margin: 0;
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 700;
     color: #0f172a;
 }
@@ -876,8 +878,8 @@ canvas,
 }
 
 .ref-circle-btn {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 999px;
     border: 1px solid #e2e8f0;
     background: #ffffff;
@@ -891,7 +893,7 @@ canvas,
 .ref-top-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 24px;
     align-items: stretch;
 }
 
@@ -899,7 +901,7 @@ canvas,
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 18px;
-    padding: 24px;
+    padding: 26px 28px;
 }
 
 .ref-card-head {
@@ -911,14 +913,14 @@ canvas,
 
 .ref-card-title {
     margin: 0;
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 700;
     color: #0f172a;
 }
 
 .ref-remaining-text {
-    margin: 4px 0 0;
-    font-size: 14px;
+    margin: 6px 0 0;
+    font-size: 15px;
     font-weight: 600;
     color: #64748b;
 }
@@ -928,7 +930,7 @@ canvas,
     color: #334155;
     border: 1px solid #e2e8f0;
     border-radius: 999px;
-    padding: 7px 14px;
+    padding: 8px 15px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -936,23 +938,23 @@ canvas,
 
 .ref-inline-form {
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
 .ref-inline-form input {
     flex: 1;
-    padding: 8px 10px;
+    padding: 9px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
 }
 
 .ref-bar-track {
     width: 100%;
-    height: 10px;
+    height: 12px;
     background: #eef2f6;
     border-radius: 999px;
     overflow: hidden;
-    margin: 20px 0 14px;
+    margin: 22px 0 16px;
 }
 
 .ref-bar-fill {
@@ -966,14 +968,14 @@ canvas,
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .ref-spent-pill {
     color: #0f172a;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 
 .ref-spent-pill i {
@@ -984,7 +986,7 @@ canvas,
     color: #0f172a;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 
 .ref-budget-pill i {
@@ -994,13 +996,13 @@ canvas,
 .ref-category-grid {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 32px;
 }
 
 .ref-donut-box {
     position: relative;
-    width: 176px;
-    height: 176px;
+    width: 190px;
+    height: 190px;
     flex-shrink: 0;
 }
 
@@ -1008,7 +1010,7 @@ canvas,
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
 }
 
 .ref-category-row {
@@ -1021,13 +1023,13 @@ canvas,
 .ref-cat-name-wrap {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     color: #1e293b;
 }
 
 .ref-cat-dot {
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
     border-radius: 999px;
 }
 
@@ -1040,7 +1042,7 @@ canvas,
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .ref-edit-link {
@@ -1062,7 +1064,7 @@ canvas,
     color: #ffffff;
     border: none;
     border-radius: 999px;
-    padding: 9px 16px;
+    padding: 10px 18px;
     font-size: 13px;
     font-weight: 600;
     display: inline-flex;
@@ -1072,20 +1074,25 @@ canvas,
 }
 
 .ref-breakdown-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 0 28px;
 }
 
 .ref-breakdown-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 0;
+    padding: 14px 4px;
     border-bottom: 1px solid #f1f5f9;
 }
 
-.ref-breakdown-item:last-child {
-    border-bottom: none;
+.ref-breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 4px;
+    border-bottom: 1px solid #f1f5f9;
 }
 
 .ref-item-left {
@@ -1095,8 +1102,8 @@ canvas,
 }
 
 .ref-item-icon {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -1136,7 +1143,8 @@ canvas,
 }
 
 .ref-empty-msg {
-    padding: 18px 0;
+    grid-column: 1 / -1;
+    padding: 24px 0;
     text-align: center;
     color: #64748b;
     font-size: 14px;
@@ -1157,7 +1165,7 @@ canvas,
     max-width: 420px;
     background: #ffffff;
     border-radius: 16px;
-    padding: 20px;
+    padding: 22px;
 }
 
 .ref-modal-header {
@@ -1186,9 +1194,9 @@ canvas,
     margin-top: 12px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     .ref-top-row {
-        grid-templates-columns: 1fr;
+        grid-template-columns: 1fr;
     }
 
     .ref-category-grid {
