@@ -519,3 +519,127 @@ function recordSavingsDeposit(goalId, amount, dateStr = "") {
     saveState(state);
 }
 
+let dashboardPieChart = null;
+
+function renderDashboardBottom(state) {
+  const currency = state.currency || "XCD";
+  const fmt = (val) =>
+    typeof formatMoney === "function"
+      ? formatMoney(val, currency)
+      : `$${Number(val || 0).toFixed(2)}`;
+
+  const transactions = Array.isArray(state.transactions) ? state.transactions : [];
+  const goals = Array.isArray(state.savingsGoals) ? state.savingsGoals : [];
+
+  // 1. Render Spending Breakdown Doughnut Chart into #budgetPieChart
+  const canvas = document.getElementById("budgetPieChart");
+  if (canvas && typeof Chart !== "undefined") {
+    const categoryTotals = {};
+    transactions
+      .filter((t) => (t.type || "expense") === "expense")
+      .forEach((t) => {
+        const cat = (t.category || "General").trim();
+        categoryTotals[cat] = (categoryTotals[cat] || 0) + Number(t.amount || 0);
+      });
+
+    const labels = Object.keys(categoryTotals);
+    const values = Object.values(categoryTotals);
+    const hasData = values.some((v) => v > 0);
+    const palette = ["#2563eb", "#ec4899", "#8b5cf6", "#f59e0b", "#14b8a6", "#64748b"];
+
+    if (dashboardPieChart) {
+      dashboardPieChart.destroy();
+    }
+
+    dashboardPieChart = new Chart(canvas, {
+      type: "doughnut",
+      data: {
+        labels: hasData ? labels : ["No expenses yet"],
+        datasets: [
+          {
+            data: hasData ? values : [1],
+            backgroundColor: hasData
+              ? labels.map((_, i) => palette[i % palette.length])
+              : ["#e2e8f0"],
+            borderColor: "#ffffff",
+            borderWidth: hasData && labels.length > 1 ? 6 : 0,
+            borderRadius: hasData ? 20 : 0,
+            spacing: hasData && labels.length > 1 ? 6 : 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "76%",
+        plugins: {
+          legend: {
+            position: "right",
+            labels: {
+              boxWidth: 12,
+              padding: 16
+            }
+          },
+          tooltip: {
+            enabled: hasData,
+            callbacks: {
+              label: (ctx) => ` ${ctx.label}: ${fmt(ctx.parsed)}`
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // 2. Render Recent Activity & Goals into #recent-activity-list
+  const listEl = document.getElementById("recent-activity-list");
+  if (!listEl) return;
+
+  const txItems = [...transactions]
+    .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
+    .slice(0, 4)
+    .map((tx) => {
+      const isIncome = tx.type === "income";
+      return `
+        <li class="activity-item" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <strong>${tx.title}</strong>
+            <small>${tx.category || "General"} &bull; ${tx.date || ""}</small>
+          </div>
+          <strong style="color:${isIncome ? "#16a34a" : "#dc2626"};">
+            ${isIncome ? "+" : "-"}${fmt(tx.amount)}
+          </strong>
+        </li>
+      `;
+    });
+
+  const goalItems = goals.slice(0, 3).map((g) => {
+    const current = Number(g.currentAmount || 0);
+    const target = Math.max(Number(g.targetAmount || 0), 0.01);
+    const pct = Math.min(100, Math.round((current / target) * 100));
+    return `
+      <li class="activity-item" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong>${g.name}</strong>
+          <small>Savings Goal &bull; ${fmt(current)} of ${fmt(g.targetAmount)}</small>
+        </div>
+        <strong style="color:#16a34a;">${pct}%</strong>
+      </li>
+    `;
+  });
+
+  const allItems = [...txItems, ...goalItems];
+
+  if (allItems.length === 0) {
+    listEl.innerHTML = `
+      <li class="activity-item">
+        <div>
+          <strong>No entries yet</strong>
+          <small>Add an expense or savings entry to see activity here</small>
+        </div>
+      </li>
+    `;
+  } else {
+    listEl.innerHTML = allItems.join("");
+  }
+}
