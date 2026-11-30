@@ -476,7 +476,7 @@ function updateCurrencyFooter() {
     const currency = state.currency || "XCD";
     const footerCurrencyEl = document.getElementById("footer-currency");
     if (footerCurrencyEl) {
-        footerCurrencyEl.textContent = 'Currency: ${currency}';
+        footerCurrencyEl.textContent = `Currency: ${currency}`;
     }
 }
 
