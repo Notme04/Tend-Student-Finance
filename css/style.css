@@ -1446,25 +1446,25 @@ canvas,
 
 .cal-title-wrap {
   text-align: center;
-  background: linear-gradient (90deg, #1e64e8 0%, #3254e0 50%, #4643d8 100%);
-  border: none;
+  background: linear-gradient(135deg, #1e64e8 0%, #3254e0 55%, #4643d8 100%);
+  border: 1px solid #93c5fd;
   border-radius: 16px;
   padding: 14px 24px;
-  box-shadow: 0 4px 14px rgba(30, 100, 232, 0.18);
+  box-shadow: 0 4px 14px rgba(37,99, 235, 0.00);
 }
 
 .cal-title-wrap h1 {
   margin: 0;
   font-size: 40px;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .cal-legend-note {
   margin: 6px 0 0;
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e3a8a;
   display: flex;
   align-items: center;
   justify-content: center;
