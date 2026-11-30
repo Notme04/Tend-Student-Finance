@@ -1,12 +1,13 @@
 let savingsRingChart = null;
 
 const GOAL_PALETTE = [
-  "#a3e635",
-  "#fb7185",
-  "#fde047",
-  "#a5b4fc",
-  "#38bdf8",
-  "#34d399"
+  "#2563eb",
+  "#f59e0b",
+  "#10b981",
+  "#7c3aed",
+  "#d3ce34",
+  "#db2777",
+     
 ];
 
 function getGoalIcon(category = "") {
