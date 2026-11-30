@@ -1429,9 +1429,7 @@ canvas,
   width: 100%;
   max-width: none;
   margin: 0;
-  box-sizing: border-box;
   background: linear-gradient(135deg, #1e64e8 0%, #3254e0 55%, #4643d8 100%);
-  border: none;
   padding: 24px;
 }
 
