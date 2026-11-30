@@ -248,7 +248,7 @@ body {
     min-height: 220px;
 }
 
-.chart-wrapper canvas{
+.chart-wrapper canvas {
     width: 100% !important;
     height: 100% !important;
 }
