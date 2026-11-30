@@ -1436,19 +1436,25 @@ canvas,
 }
 
 .cal-topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 20px;
 }
 
 .cal-title-wrap {
   text-align: center;
+  background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 55%, #dbeafe 100%);
+  border: 1px solid #93c5fd;
+  border-radius: 16px;
+  padding: 14px 24px;
+  box-shadow: 0 4px 14px rgba(37,99, 235, 0.00);
 }
 
 .cal-title-wrap h1 {
   margin: 0;
-  font-size: 30px;
+  font-size: 40px;
   font-weight: 700;
   color: #0f172a;
 }
@@ -1456,7 +1462,8 @@ canvas,
 .cal-legend-note {
   margin: 6px 0 0;
   font-size: 12px;
-  color: #64748b;
+  font-weight: 600;
+  color: #1e3a8a;
   display: flex;
   align-items: center;
   justify-content: center;
