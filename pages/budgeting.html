@@ -55,47 +55,49 @@
                     </button>
                 </header>
 
-                <section class="ref-card">
-                    <div class="ref-card-head">
-                        <div>
-                            <h2 class="ref-card-title">Monthly Budget</h2>
-                            <p id="ref-remaining-label" class="ref-remaining-text">$0.00 remaining</p>
+                <div class="ref-top-row">  
+                    <section class="ref-card">
+                        <div class="ref-card-head">
+                            <div>
+                                <h2 class="ref-card-title">Monthly Budget</h2>
+                                <p id="ref-remaining-label" class="ref-remaining-text">$0.00 remaining</p>
+                            </div>
+                            <button type="button" id="edit-budget-btn" class="ref-subtle-btn">Edit Budget</button>
                         </div>
-                        <button type="button" id="edit-budget-btn" class="ref-subtle-btn">Edit Budget</button>
-                    </div>
 
-                    <form id="budget-cap-form" class="ref-inline-form" style="display: none;">
-                        <input type="number" id="budget-cap-input" min="0" step="0.01" placeholder="Enter monthly budget" required />
-                        <button type="submit" class="ref-dark-btn">Save</button>
-                    </form>
+                        <form id="budget-cap-form" class="ref-inline-form" style="display: none;">
+                            <input type="number" id="budget-cap-input" min="0" step="0.01" placeholder="Enter monthly budget" required />
+                            <button type="submit" class="ref-dark-btn">Save</button>
+                        </form>
 
-                    <div class="ref-bar-track">
-                        <div id="ref-bar-fill" class="ref-bar-fill" style="width: 0%;"></div>
-                    </div>
-
-                    <div class="ref-bar-footer">
-                        <span class="ref-spent-pill">
-                            <i class="fa-solid fa-receipt"></i>
-                            <strong id="ref-spent-value">$0.00</strong>
-                        </span>
-
-                        <span class="ref-budget-pill">
-                            <i class="fa-solid fa-circle-arrow-down"></i>
-                            <strong id="ref-budget-value">$0.00</strong>
-                        </span>
-                    </div>
-                </section>
-
-                <section class="ref-card">
-                    <h2 class="ref-card-title" style="margin-bottom: 16px;">Spending by Category</h2>
-
-                    <div class="ref-category-grid">
-                        <div class="ref-donut-box">
-                            <canvas id="ref-category-chart"></canvas>
+                        <div class="ref-bar-track">
+                            <div id="ref-bar-fill" class="ref-bar-fill" style="width: 0%;"></div>
                         </div>
-                        <div id="ref-category-rows" class="ref-category-rows"></div>
-                    </div>
-                </section>
+
+                        <div class="ref-bar-footer">
+                            <span class="ref-spent-pill">
+                                <i class="fa-solid fa-receipt"></i>
+                                <strong id="ref-spent-value">$0.00</strong>
+                            </span>
+
+                            <span class="ref-budget-pill">
+                                <i class="fa-solid fa-circle-arrow-down"></i>
+                                <strong id="ref-budget-value">$0.00</strong>
+                            </span>
+                        </div>
+                    </section>
+                </div>
+
+                    <section class="ref-card">
+                        <h2 class="ref-card-title" style="margin-bottom: 16px;">Spending by Category</h2>
+
+                        <div class="ref-category-grid">
+                            <div class="ref-donut-box">
+                                <canvas id="ref-category-chart"></canvas>
+                            </div>
+                            <div id="ref-category-rows" class="ref-category-rows"></div>
+                        </div>
+                    </section>
 
                 <section id="expenses" class="ref-card">
                     <div class="ref-breakdown-top">
