@@ -4,13 +4,13 @@ let editExpensesActive = false;
 
 const REF_CATEGORY_CONFIG = [
     { key: "Housing", color: "#2563eb", bg: "#eff6ff", fg: "#2563eb", icon: "fa-house"},
-    { key: "Food", color: "#ec4899", bg: "#fdf2f8", fg: "#db2777", icon: "fa-untensils"},
+    { key: "Food", color: "#ec4899", bg: "#fdf2f8", fg: "#db2777", icon: "fa-utensils"},
     { key: "Transportation", color: "#8b5cf6", bg: "#f5f3ff", fg: "#7c3aed", icon: "fa-car"},
     { key: "Shopping", color: "#f59e0b", bg: "#fffbeb", fg: "#d97706", icon: "fa-bag-shopping"},
     { key: "Entertainment", color: "#14b8a6", bg: "#f0fdfa", fg: "#0d9488", icon: "fa-film"}
 ];
 
-function getIntialMonthkey() {
+function getInitialMonthkey() {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 }
@@ -50,7 +50,7 @@ function findCategoryConfig(name) {
     );
 }
 
-function getSelectBudget(state, monthKey) {
+function getSelectedBudget(state, monthKey) {
     if (state.monthlyBudgets && typeof state.monthlyBudgets[monthKey] === "number") {
         return Number(state.monthlyBudgets[monthKey] || 0);
     }
@@ -85,7 +85,7 @@ function addBudgetExpense({ title, category, amount, date }) {
     saveState(state);
 }
 
-function deleteBudgetExpenses(tcId) {
+function deleteBudgetExpense(txId) {
     const state = loadState();
     state.transactions = (state.transactions || []).filter((t) => t.id !== txId);
     saveState(state);
@@ -108,7 +108,7 @@ function drawCategoryDonut(totals, currency) {
         type: "doughnut",
         data: {
             labels,
-            dataset: [
+            datasets: [
                 {
                     data: values,
                     backgroundColor: colors,
@@ -258,7 +258,7 @@ function openExpenseModal(show) {
         if (dateEl && !dateEl.value) {
             dateEl.value = `${activeMonthKey}-01`;
         }
-        document.getElementById("expenses-title-input")?.focus();
+        document.getElementById("expense-title-input")?.focus();
     }
 }
 
@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.getElementById("next-month-btn")?.addEventListener("click", () => {
-        activeeMonthKey = stepMonthKey(activeMonthKey, 1);
+        activeMonthKey = stepMonthKey(activeMonthKey, 1);
         renderRefBudgetPage();
     });
 
@@ -313,12 +313,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("ref-breakdown-list")?.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-remove-expense]");
         if (!btn) return;
-        deleteBudgetExpenses(btn.getAttribute("data-remove-expenses"));
+        deleteBudgetExpenses(btn.getAttribute("data-remove-expense"));
         renderRefBudgetPage();
     });
 
     document.getElementById("add-expense-form")?.addEventListener("submit", (e) => {
-        e.preventedDefault();
+        e.preventDefault();
         addBudgetExpense({
             title: document.getElementById("expense-title-input")?.value,
             category: document.getElementById("expense-category-input")?.value,
