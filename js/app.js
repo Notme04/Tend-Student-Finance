@@ -156,7 +156,7 @@ function renderRecentActivity(state) {
 }
 
 function renderBudgetChart(state) {
-    const canvas = document.getElementById("budgetPierChart");
+    const canvas = document.getElementById("budgetPieChart");
     if (!canvas || typeof Chart === "undefined") return;
 
     // Automatically group totals by whatever categories the user has entered
