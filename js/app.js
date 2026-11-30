@@ -481,3 +481,18 @@ function updateCurrencyFooter() {
 }
 
 document.addEventListener("DOMContentLoaded", updateCurrencyFooter);
+
+function recordSavingsDeposit(goalId, amount, dateStr = "") {
+    const clean = Number(amount);
+    if (!Number.isFinite(clean) || clean <= 0) return;
+
+    const state = loadState();
+    state.savingsDeposits = Array.isArray(state.savingsDeposits) ? state.savingsDeposits : [];
+    state.savingsDeposits.push({
+        id: `dep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        goalId,
+        amount: clean,
+        date: dateStr || new Date().toISOString().split("T")[0]
+    });
+    saveState(state);
+}
