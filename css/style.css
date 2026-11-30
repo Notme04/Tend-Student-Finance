@@ -1075,16 +1075,8 @@ canvas,
 
 .ref-breakdown-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 28px;
-}
-
-.ref-breakdown-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 4px;
-    border-bottom: 1px solid #f1f5f9;
 }
 
 .ref-breakdown-item {
@@ -1195,12 +1187,23 @@ canvas,
 }
 
 @media (max-width: 1024px) {
+    .ref-breakdown-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:900px) {
+    .ref-budget-main {
+       padding: 18px 16px;
+    }
+
     .ref-top-row {
         grid-template-columns: 1fr;
     }
-
+    
     .ref-category-grid {
         flex-direction: column;
         align-items: flex-start;
     }
 }
+
