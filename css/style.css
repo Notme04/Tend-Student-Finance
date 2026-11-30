@@ -1429,7 +1429,7 @@ canvas,
   width: 100%;
   max-width: none;
   margin: 0;
-  background: linear-gradient(135deg, #1e64e8 0%, #3254e0 55%, #4643d8 100%);
+  background: #3254e0;
   padding: 24px;
 }
 
@@ -1443,11 +1443,8 @@ canvas,
 
 .cal-title-wrap {
   text-align: center;
-  background: linear-gradient(135deg, #1e64e8 0%, #3254e0 55%, #4643d8 100%);
-  border: 1px solid #93c5fd;
-  border-radius: 16px;
+  background:  #3254e0;;
   padding: 14px 24px;
-  box-shadow: 0 4px 14px rgba(37,99, 235, 0.00);
 }
 
 .cal-title-wrap h1 {
