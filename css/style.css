@@ -1420,16 +1420,20 @@ canvas,
 /*Monthly css */
 
 .cal-main {
-  flex: 1;
+ flex: 1;
   min-width: 0;
   width: 100%;
+  background: transparent;
 }
 
 .cal-shell {
   width: 100%;
   max-width: none;
   margin: 0;
+  box-sizing: border-box;
   background: #3254e0;
+  border-radius: 20px;
+  overflow: hidden;
   padding: 24px;
 }
 
