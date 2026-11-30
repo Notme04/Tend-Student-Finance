@@ -284,9 +284,8 @@ function refreshDashboard() {
     const savingsValEl = document.getElementById("card-savings-value");
     const savingsSubEl = document.getElementById("card-savings-sub");
 
-    if (savingsValEl) {
-        savingsValEl.textContent = fmt(totalSaved);
-    }
+    if (savingsValEl) savingsValEl.textContent = fmt(totalSaved);
+    
     if (savingsSubEl) {
         savingsSubEl.textContent =
             goals.length > 0
@@ -309,12 +308,9 @@ function refreshDashboard() {
     const budgetValEl = document.getElementById("card-budget-value");
     const budgetSubEl = document.getElementById("card-budget-sub");
 
-    if (budgetValEl) {
-        budgetValEl.textContent = fmt(remainingBudget);
-    }
-    if (budgetSubEl) {
-        budgetSubEl.textContent = `Remaining of ${fmt(monthlyBudget)} budget`;
-    }
+    if (budgetValEl) budgetValEl.textContent = fmt(remainingBudget);
+    if (budgetSubEl) budgetSubEl.textContent = `Remaining of ${fmt(monthlyBudget)} budget`;
+    
 
    // 3. Update Month Card dynamically
     const now = new Date();
@@ -352,6 +348,32 @@ function refreshDashboard() {
                 `;   
             }) 
             .join("");  
+        }
+    }
+
+    // 5. Render recent transactions if #dashboard-activity-list exists
+    const bottomActivityEl = document.getElementById("dashboard-activity-list");
+    if (bottomActivityEl) {
+        if (transactions.length === 0) {
+            bottomActivityEl.innerHTML = `<p style="color: #64748b; font-size: 14px;">No recent activity yet.</p>`;
+        }   else {
+            bottomActivityEl.innerHTML = transactions
+                .slice(0, 5)
+                .map((tx) => {
+                    const isIncome = tx.type === "income";
+                    const sign = isIncome ? "+" : "-";
+                    const color = isIncome ? "#16a34a" : "#dc2626";
+                    return `
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #e2e8f0;">
+                        <div>
+                            <strong style="display:block; color:#0f172a;">${tx.title}</strong>
+                            <small style="color:#64748b;">${tx.category || "General"} &bull; ${tx.date || ""}</small>
+                        </div>
+                        <strong style="color:${color};">${sign}${fmt(tx.amount)}</strong>
+                        </div>
+                    `;
+                })
+                .join("");
         }
     }
 }
