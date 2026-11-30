@@ -1446,8 +1446,8 @@ canvas,
 
 .cal-title-wrap {
   text-align: center;
-  background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 55%, #dbeafe 100%);
-  border: 1px solid #93c5fd;
+  background: linear-gradient(135deg, #f4f8fc 0%, #e8f2fc 55%, #dcebfa 100%);
+  border: 1px solid #cfe0f5;
   border-radius: 16px;
   padding: 14px 24px;
   box-shadow: 0 4px 14px rgba(37,99, 235, 0.00);
