@@ -298,7 +298,7 @@ function refreshDashboard() {
     const monthlyBudget = Number(state.monthlyBudget || 0);
     const transactions = Array.isArray(state.transactions) ? state.transactions : [];
     const totalExpenses = transactions
-        .filter((t) => t.type === "expenses")
+        .filter((t) => (t.type || "expense") === "expense")
         .reduce((sum, t) => sum + Number(t.amount || 0), 0);
     const totalIncome = transactions
         .filter((t) => t.type === "income")
@@ -469,3 +469,15 @@ function syncCurrencyFooter() {
         el.textContent = `Currency: ${currency}`;
     });
 }
+
+function updateCurrencyFooter() {
+    if (typeof loadState !== "function") return;
+    const state = loadState();
+    const currency = state.currency || "XCD";
+    const footerCurrencyEl = document.getElementById("footer-currency");
+    if (footerCurrencyEl) {
+        footerCurrencyEl.textContent = `Currency: ${currency}`;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", updateCurrencyFooter);
