@@ -298,7 +298,7 @@ function refreshDashboard() {
     const monthlyBudget = Number(state.monthlyBudget || 0);
     const transactions = Array.isArray(state.transactions) ? state.transactions : [];
     const totalExpenses = transactions
-        .filter((t) => t.type === "expenses")
+        .filter((t) => (t.type || "expense") === "expenses")
         .reduce((sum, t) => sum + Number(t.amount || 0), 0);
     const totalIncome = transactions
         .filter((t) => t.type === "income")
