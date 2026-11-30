@@ -1415,3 +1415,137 @@ canvas,
 .info-box.card-orange {
   background: linear-gradient(135deg, #c2410c, #ea580c);
 }
+
+/*Monthly css */
+
+.cal-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cal-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.cal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.cal-title-wrap {
+  text-align: center;
+}
+
+.cal-title-wrap h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cal-legend-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.cal-dot-green::before,
+.cal-dot-red::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-right: 5px;
+}
+
+.cal-dot-green::before {
+  background: #16a34a;
+}
+
+.cal-dot-red::before {
+  background: #dc2626;
+}
+
+.cal-nav-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.cal-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cal-day-cell {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  min-height: 72px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #ffffff;
+}
+
+.cal-day-empty {
+  border: none;
+  background: transparent;
+}
+
+.cal-day-num {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1;
+}
+
+.cal-day-val {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cal-tone-saved {
+  color: #16a34a;
+}
+
+.cal-tone-spent {
+  color: #dc2626;
+}
+
+.cal-tone-neutral {
+  color: #0f172a;
+}
