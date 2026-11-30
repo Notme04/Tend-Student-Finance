@@ -1,7 +1,6 @@
-/* General Website Styles */
+/* General Website Style */
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif;}
 
 body { 
     background-color: #f8fafc;
@@ -14,6 +13,7 @@ body {
     min-height: 100vh;
 
 }
+
 /* sidebar */
 
 .sidebar {
@@ -88,7 +88,7 @@ body {
 
 }
 
-/* Main Content */
+/* Main content */
 
 .main-content {
     flex: 1;
@@ -99,7 +99,7 @@ body {
     min-height: 100vh;
 }
 
-/* Gradient Banner */ 
+/* Gradient for Banner */ 
 
 .hero-banner {
     background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
@@ -112,7 +112,7 @@ body {
 .hero-banner h1 { font-size: 32px; margin-bottom: 6px; }
 .hero-banner p {opacity: 0.9; font-size: 15px; }
 
-/* 4-Card Grid */
+/* 4-Cards Dashboard Design*/
 
 .stats-grid {
     display: grid;
@@ -223,7 +223,7 @@ body {
     font-size: 12px;
 }
 
-/* 2-Column Bottom Grid */
+/* Dashboard Bottom Grid */
 
 .bottom-grid {
     display: grid;
@@ -427,7 +427,7 @@ canvas,
 
 }
 
-/* Sub-page Forms & settings Cards */
+/* Sub-page for Forms & settings Cards */
 .page-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -817,9 +817,7 @@ canvas,
     margin-bottom: 12px;
 }
 
-.plan-modal-head h3 {
-    margin: 0;
-}
+.plan-modal-head h3 {margin: 0;}
 
 .plan-modal-close {
     background: none;
@@ -847,22 +845,16 @@ canvas,
 }
 
 @media (max-width: 1100px) {
-    .saving-plans-list {
-        grid-template-columns: 1fr;
-    }
+    .saving-plans-list {grid-template-columns: 1fr;}
 }
 
 @media (max-width: 900px) {
-    .saving-web-main {
-        padding: 18px 16px;
-    }
+    .saving-web-main {padding: 18px 16px;}
     
-    .saving-web-grid {
-        grid-template-columns: 1fr;
-  }
+    .saving-web-grid {grid-template-columns: 1fr;}
 }
 
-/* Budgeting */
+/* Budgeting Page */
 
 .ref-budget-main {
     flex: 1;
@@ -886,9 +878,7 @@ canvas,
     margin-bottom: 4px;
 }
 
-.ref-month-heading {
-    text-align: center;
-}
+.ref-month-heading {text-align: center;}
 
 .ref-month-heading h1 {
     margin: 0;
@@ -1004,9 +994,7 @@ canvas,
     gap: 7px;
 }
 
-.ref-spent-pill i {
-    color: #ef4444;
-}
+.ref-spent-pill i {color: #ef4444;}
 
 .ref-budget-pill {
     color: #0f172a;
@@ -1015,9 +1003,7 @@ canvas,
     gap: 7px;
 }
 
-.ref-budget-pill i {
-    color: #0284c7;
-}
+.ref-budget-pill i {color: #0284c7;}
 
 .ref-category-grid {
     display: flex;
@@ -1059,9 +1045,7 @@ canvas,
     border-radius: 999px;
 }
 
-.ref-cat-amount {
-    color: #0f172a;
-}
+.ref-cat-amount {color: #0f172a;}
 
 .ref-breakdown-top {
     display: flex;
@@ -1193,9 +1177,7 @@ canvas,
     margin-bottom: 12px;
 }
 
-.ref-modal-header h3 {
-    margin: 0;
-}
+.ref-modal-header h3 {margin: 0;}
 
 .ref-icon-close {
     background: none;
@@ -1213,19 +1195,13 @@ canvas,
 }
 
 @media (max-width: 1024px) {
-    .ref-breakdown-list {
-        grid-template-columns: 1fr;
-    }
+    .ref-breakdown-list {grid-template-columns: 1fr;}
 }
 
 @media (max-width:900px) {
-    .ref-budget-main {
-       padding: 18px 16px;
-    }
+    .ref-budget-main {padding: 18px 16px;}
 
-    .ref-top-row {
-        grid-template-columns: 1fr;
-    }
+    .ref-top-row {grid-template-columns: 1fr;}
     
     .ref-category-grid {
         flex-direction: column;
@@ -1233,7 +1209,7 @@ canvas,
     }
 }
 
-/* Information Hub Page */
+/* Resource Hub Page */
 .info-page-main {
   flex: 1;
   min-width: 0;
@@ -1246,14 +1222,12 @@ canvas,
   margin: 0 auto;
 }
 
-.info-page-header {
-  margin-bottom: 26px;
-}
+.info-page-header {margin-bottom: 26px;}
 
 .info-page-header h1 {
   margin: 0;
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: #0f172a;
 }
@@ -1288,9 +1262,7 @@ canvas,
   box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
 }
 
-.info-box .card-top {
-  margin-bottom: 6px;
-}
+.info-box .card-top {margin-bottom: 6px;}
 
 .info-box .card-label {
   display: inline-flex;
@@ -1306,9 +1278,7 @@ canvas,
   text-transform: uppercase;
 }
 
-.info-box .card-label i {
-  color: #ffffff;
-}
+.info-box .card-label i {color: #ffffff;}
 
 .info-box h2 {
   font-size: 26px;
@@ -1385,9 +1355,7 @@ canvas,
   color: rgba(255, 255, 255, 0.93);
 }
 
-.info-bullet-list li::marker {
-  color: #ffffff;
-}
+.info-bullet-list li::marker {color: #ffffff;}
 
 .info-bullet-list strong {
   color: #ffffff;
@@ -1395,30 +1363,18 @@ canvas,
 }
 
 @media (max-width: 960px) {
-  .info-page-main {
-    padding: 18px 16px;
-  }
+  .info-page-main {padding: 18px 16px;}
 
-  .info-boxes-grid {
-    grid-template-columns: 1fr;
-  }
+  .info-boxes-grid {grid-template-columns: 1fr;}
 }
 
-.info-box.card-blue {
-  background: linear-gradient(135deg, #1d4ed8, #2563eb);
-}
+.info-box.card-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb);}
 
-.info-box.card-green {
-  background: linear-gradient(135deg, #15803d, #16a34a);
-}
+.info-box.card-green {background: linear-gradient(135deg, #15803d, #16a34a);}
 
-.info-box.card-purple {
-  background: linear-gradient(135deg, #6d28d9, #7c3aed);
-}
+.info-box.card-purple {background: linear-gradient(135deg, #6d28d9, #7c3aed);}
 
-.info-box.card-orange {
-  background: linear-gradient(135deg, #c2410c, #ea580c);
-}
+.info-box.card-orange {background: linear-gradient(135deg, #c2410c, #ea580c);}
 
 /*Monthly css */
 
