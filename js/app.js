@@ -460,3 +460,12 @@ function deleteTransaction(txId) {
     state.transactions = (state.transactions || []).filter((tx) => tx.id !== txId);
     saveState(state);
 }
+
+function syncCurrencyFooter() {
+    if (typeof loadState !== "function") return;
+    const state = loadState();
+    const currency = state.currency || "XCD";
+    document.querySelectorAll("#footer-currency, .footer-currency").forEach((el) => {
+        el.textContent = `Currency: ${currency}`;
+    });
+}
