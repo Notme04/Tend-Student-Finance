@@ -469,3 +469,15 @@ function syncCurrencyFooter() {
         el.textContent = `Currency: ${currency}`;
     });
 }
+
+function updateCurrencyFooter() {
+    if (typeof loadState !== "function") return;
+    const state = loadState();
+    const currency = state.currency || "XCD";
+    const footerCurrencyEl = document.getElementById("footer-currency");
+    if (footerCurrencyEl) {
+        footerCurrencyEl.textContent = 'Currency: ${currency}';
+    }
+}
+
+document.addEventListener("DOMContentLoaded", updateCurrencyFooter);
